@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background-color: #F3F6FA;
+    color: #17243A;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
