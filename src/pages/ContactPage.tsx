@@ -70,7 +70,7 @@ export const ContactPage: React.FC = () => {
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600"
             >
-              Existing Client? Go to Client Login
+              Existing Client? Go to Login
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>

@@ -2,19 +2,24 @@ import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
+import { Footer } from '../components/Footer';
 import { HomePage } from '../pages/HomePage';
 import { RequestDemoPage } from '../pages/RequestDemoPage';
 import pkg from '../../package.json';
 
 describe('Corporate Website & Isolation Checks', () => {
-  it('links Client Login directly to https://app.nidotechnologies.in', () => {
+  it('links Login in Navbar and Footer directly to https://app.nidotechnologies.in', () => {
     render(
       <MemoryRouter>
         <Navbar />
+        <Footer />
       </MemoryRouter>
     );
-    const loginLink = screen.getByRole('link', { name: /Client Login/i });
-    expect(loginLink).toHaveAttribute('href', 'https://app.nidotechnologies.in');
+    const loginLinks = screen.getAllByRole('link', { name: /^Login$/i });
+    expect(loginLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of loginLinks) {
+      expect(link).toHaveAttribute('href', 'https://app.nidotechnologies.in');
+    }
   });
 
   it('renders HomePage brand headline and tagline', () => {

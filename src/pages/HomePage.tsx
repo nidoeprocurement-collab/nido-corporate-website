@@ -135,7 +135,7 @@ export const HomePage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-surface-border bg-white px-4 py-3 text-sm font-semibold text-navy-900 transition hover:border-brand-500 hover:text-brand-500"
               >
-                Client Login
+                Login
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
@@ -472,7 +472,7 @@ export const HomePage: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-surface-border bg-white px-6 py-3 text-sm font-semibold text-navy-900 transition hover:border-brand-500 hover:text-brand-500"
             >
-              Client Login
+              Login
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
