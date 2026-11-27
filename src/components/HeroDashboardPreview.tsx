@@ -12,7 +12,11 @@ export const HeroDashboardPreview: React.FC = () => {
     <div className="rounded-2xl border border-surface-border bg-white p-4 shadow-elevated sm:p-5">
       <div className="flex items-center justify-between border-b border-surface-border pb-3">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-navy-900" />
+          <img
+            src="/assets/nido-logo.png"
+            alt="NIDO Technologies Logo"
+            className="h-5 w-auto object-contain"
+          />
           <span className="text-xs font-semibold text-navy-900">
             NIDO Procurement Control Center
           </span>

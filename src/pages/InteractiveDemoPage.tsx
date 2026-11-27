@@ -18,6 +18,7 @@ import {
   Users,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { NidoLogo } from '../components/NidoLogo';
 import { DemoProvider, useDemo } from '../demo/context/DemoContext';
 import type { DemoTab } from '../demo/types/demo';
 import { DemoDashboardView } from '../demo/components/DemoDashboardView';
@@ -67,9 +68,12 @@ const InteractiveDemoWorkspace: React.FC = () => {
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-surface-border bg-white p-8 shadow-elevated sm:p-12">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-500">
-              Interactive Platform Demo — Fictional Sample Data Only
-            </span>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-surface-border pb-6">
+              <NidoLogo variant="dark" layout="stacked" showTagline />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-500">
+                Interactive Platform Demo — Fictional Sample Data Only
+              </span>
+            </div>
             <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               Explore the NIDO Procurement Platform
             </h1>
@@ -120,13 +124,16 @@ const InteractiveDemoWorkspace: React.FC = () => {
     <section className="py-6 sm:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-navy-900 px-5 py-3.5 text-white no-print">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-400">
-              NIDO Interactive Sandbox (Fictional Sample Data)
-            </p>
-            <p className="text-xs text-slate-300">
-              Changes persist locally in your browser until you click Reset Demo.
-            </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <NidoLogo variant="light" showTagline />
+            <div className="hidden border-l border-white/15 pl-4 sm:block">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-400">
+                Interactive Sandbox (Fictional Sample Data)
+              </p>
+              <p className="text-xs text-slate-300">
+                Changes persist locally in your browser until you click Reset Demo.
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -151,6 +158,9 @@ const InteractiveDemoWorkspace: React.FC = () => {
         <div className="grid gap-6 lg:grid-cols-12">
           <aside className="lg:col-span-3 no-print">
             <div className="rounded-2xl border border-surface-border bg-white p-2.5 shadow-card">
+              <div className="mb-2 border-b border-surface-border px-2 pb-2.5 pt-1">
+                <NidoLogo variant="dark" showTagline />
+              </div>
               <nav className="flex flex-row gap-1 overflow-x-auto lg:flex-col" aria-label="Demo Modules">
                 {DEMO_TABS.map((tab) => {
                   const badge =

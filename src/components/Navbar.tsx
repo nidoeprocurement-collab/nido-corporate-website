@@ -21,8 +21,8 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-surface-border/80 bg-white/95 backdrop-blur-md no-print">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link to="/" aria-label="NIDO Technologies Home" className="shrink-0">
-          <NidoLogo variant="dark" />
+        <Link to="/" aria-label="NIDO Technologies Home" className="min-w-0 shrink">
+          <NidoLogo variant="dark" showTagline />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">

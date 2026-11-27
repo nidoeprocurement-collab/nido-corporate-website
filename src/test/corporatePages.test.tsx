@@ -20,6 +20,15 @@ describe('Corporate Website & Isolation Checks', () => {
     for (const link of loginLinks) {
       expect(link).toHaveAttribute('href', 'https://app.nidotechnologies.in');
     }
+
+    const logos = screen.getAllByAltText(/NIDO Technologies Logo/i);
+    expect(logos.length).toBeGreaterThanOrEqual(2);
+    for (const logo of logos) {
+      expect(logo).toHaveAttribute('src', '/assets/nido-logo.png');
+    }
+    expect(
+      screen.getAllByText(/Corporate Essentials & Integrated Services/i).length
+    ).toBeGreaterThanOrEqual(2);
   });
 
   it('renders HomePage brand headline and tagline', () => {
