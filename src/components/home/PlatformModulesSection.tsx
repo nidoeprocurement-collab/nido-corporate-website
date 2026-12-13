@@ -71,11 +71,11 @@ export const PlatformModulesSection: React.FC = () => {
   const activeModule = MODULES.find((m) => m.key === activeKey) ?? MODULES[0];
 
   return (
-    <section id="platform" className="bg-white py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]">
+    <section id="platform" className="bg-gradient-to-b from-[#F8F6FF] to-white py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]">
       <div className="nido-container">
         <div className="mb-7 min-[701px]:mb-11 flex flex-col min-[701px]:flex-row min-[701px]:items-end justify-between gap-5 min-[701px]:gap-11">
           <div>
-            <p className="nido-eyebrow text-nido-blue mb-4">THE NIDO PLATFORM</p>
+            <p className="nido-eyebrow text-[#6D28D9] mb-4">THE NIDO PLATFORM</p>
             <h2 className="font-display text-[38px] min-[701px]:text-[40px] min-[1001px]:text-[48px] font-bold leading-[1.15] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-nido-ink">
               Many moving parts.
               <br />
@@ -89,7 +89,7 @@ export const PlatformModulesSection: React.FC = () => {
         </div>
 
         {/* 4-column interactive module grid */}
-        <div className="grid grid-cols-2 min-[1001px]:grid-cols-4 overflow-hidden rounded-card border border-nido-line">
+        <div className="grid grid-cols-2 min-[1001px]:grid-cols-4 overflow-hidden rounded-card border border-[#DDD8F6] shadow-card">
           {MODULES.map((mod, index) => {
             const isActive = mod.key === activeKey;
             const Icon = mod.icon;
@@ -99,18 +99,27 @@ export const PlatformModulesSection: React.FC = () => {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveKey(mod.key)}
-                className={`flex flex-col text-left p-4 min-[701px]:px-6 min-[701px]:py-[30px] transition-colors border-nido-line ${
+                className={`flex flex-col text-left p-4 min-[701px]:px-6 min-[701px]:py-[30px] transition-colors border-[#E3DFF5] ${
                   index < 2 ? 'border-b min-[1001px]:border-b-0' : ''
                 } ${
                   index % 2 === 0 ? 'border-r' : 'min-[1001px]:border-r'
                 } ${
                   index === MODULES.length - 1 ? 'min-[1001px]:border-r-0' : ''
                 } ${
-                  isActive ? 'bg-nido-tint-indigo' : 'bg-white hover:bg-[#f7f9ff]'
+                  isActive
+                    ? 'bg-gradient-to-br from-[#F2EEFF] via-[#EEF0FF] to-[#EAF3FF] border-t-2 border-t-[#6D28D9]'
+                    : 'bg-white hover:bg-[#FAF8FF]'
                 }`}
               >
-                <span className="mb-5 min-[1001px]:mb-[34px] inline-flex text-nido-blue" aria-hidden="true">
-                  <Icon className="h-6 w-6 min-[701px]:h-7 min-[701px]:w-7" />
+                <span
+                  className={`mb-5 min-[1001px]:mb-[34px] inline-flex h-11 w-11 items-center justify-center rounded-xl ${
+                    isActive
+                      ? 'bg-gradient-to-br from-[#5B21B6] to-nido-blue text-white shadow-sm'
+                      : 'bg-[#F2EEFF] text-[#5B21B6]'
+                  }`}
+                  aria-hidden="true"
+                >
+                  <Icon className="h-5 w-5 min-[701px]:h-6 min-[701px]:w-6" />
                 </span>
                 <h3 className="font-display text-[15px] min-[701px]:text-[17px] font-bold leading-[1.4] tracking-[-0.5px] text-nido-ink min-h-[42px] min-[701px]:min-h-0">
                   {mod.title}
@@ -118,7 +127,7 @@ export const PlatformModulesSection: React.FC = () => {
                 <p className="mt-2.5 mb-4 text-[12px] min-[701px]:text-[14px] leading-[1.8] text-nido-muted min-h-[84px] min-[701px]:min-h-[45px] min-[1001px]:min-h-[75px]">
                   {mod.summary}
                 </p>
-                <span className="mt-auto text-[10px] min-[701px]:text-[12px] font-bold text-nido-blue">
+                <span className="mt-auto text-[10px] min-[701px]:text-[12px] font-bold text-[#5B21B6]">
                   {mod.linkLabel} ＋
                 </span>
               </button>
@@ -128,11 +137,11 @@ export const PlatformModulesSection: React.FC = () => {
 
         {/* Live detail panel */}
         <div
-          className="grid grid-cols-1 min-[701px]:grid-cols-2 gap-4 min-[701px]:gap-x-[50px] min-[701px]:gap-y-4 pt-6 min-[701px]:pt-[35px]"
+          className="mt-6 grid grid-cols-1 min-[701px]:grid-cols-2 gap-4 min-[701px]:gap-x-[50px] min-[701px]:gap-y-4 rounded-[16px] border border-[#E3DFF5] bg-[#FAF9FF] p-6 min-[701px]:p-8"
           aria-live="polite"
         >
           <div>
-            <span className="block text-[10px] font-bold tracking-[1.5px] text-nido-blue uppercase">
+            <span className="block text-[10px] font-bold tracking-[1.5px] text-[#6D28D9] uppercase">
               {activeModule.detailKicker}
             </span>
             <h3 className="mt-2.5 font-display text-[19px] min-[701px]:text-[21px] font-bold text-nido-ink">
@@ -143,7 +152,7 @@ export const PlatformModulesSection: React.FC = () => {
             <p className="text-[14px] leading-[1.8] text-nido-muted">
               {activeModule.detailCopy}
             </p>
-            <span className="mt-3 block text-[11px] font-semibold text-[#586b96]">
+            <span className="mt-3 block text-[11px] font-semibold text-[#5B21B6]">
               {activeModule.detailTags}
             </span>
           </div>

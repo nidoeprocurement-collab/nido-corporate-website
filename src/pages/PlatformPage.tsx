@@ -89,7 +89,7 @@ export const PlatformPage: React.FC = () => {
         description="Explore all 9 integrated modules of the NIDO Procurement Management Platform from Master Catalogue to Reports & Audit Visibility."
       />
 
-      <section className="border-b border-nido-line bg-white py-16 sm:py-20">
+      <section className="border-b border-[#E3DFF5] bg-gradient-to-b from-white to-[#F7F5FF] py-16 sm:py-20">
         <div className="nido-container">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
@@ -105,7 +105,7 @@ export const PlatformPage: React.FC = () => {
             </div>
             <Link
               to="/#workflow"
-              className="inline-flex shrink-0 items-center gap-2 rounded-[9px] bg-nido-blue px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
+              className="inline-flex shrink-0 items-center gap-2 rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-5 py-3.5 text-sm font-semibold text-white shadow-cta transition hover:-translate-y-0.5 hover:brightness-110"
             >
               <Play className="h-4 w-4 fill-current" />
               Explore Workflow Demo

@@ -56,9 +56,11 @@ export const PurchasingStorySection: React.FC = () => {
             const Icon = step.icon;
             return (
               <article key={step.number} className="flex gap-4 min-[701px]:gap-5 py-4 first:pt-0 last:pb-0">
-                <div className="flex shrink-0 flex-col items-center gap-1 pt-0.5 text-nido-blue">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                  <span className="text-[10px] font-bold tracking-wider text-nido-muted">
+                <div className="flex shrink-0 flex-col items-center gap-1.5 pt-0.5">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#5B21B6] to-nido-blue text-white shadow-sm">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-[10px] font-bold tracking-wider text-[#6D28D9]">
                     {step.number}
                   </span>
                 </div>

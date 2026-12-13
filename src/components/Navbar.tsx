@@ -43,19 +43,21 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 h-[76px] min-[701px]:h-[96px] border-b border-nido-line bg-[#fffffff5] backdrop-blur-[14px] no-print">
+    <header className="sticky top-0 z-50 h-[76px] min-[701px]:h-[96px] border-b border-[#E3DFF5] bg-[#FAF9FF]/90 backdrop-blur-[16px] no-print">
       <div className="nido-container relative flex h-full items-center justify-between gap-4">
         <Link
           to="/"
           aria-label="NIDO Technologies Home"
-          className="inline-flex shrink-0 items-center gap-[5px] min-[701px]:gap-[7px] font-display text-[30px] min-[701px]:text-[37px] font-extrabold leading-none tracking-[-2px] text-nido-ink transition-colors hover:text-nido-blue"
+          className="inline-flex shrink-0 items-center gap-[5px] min-[701px]:gap-[7px] font-display text-[30px] min-[701px]:text-[37px] font-extrabold leading-none tracking-[-2px] text-nido-ink transition-opacity hover:opacity-90"
         >
           <img
             src="/assets/nido-logo.png"
             alt="NIDO Technologies Logo"
             className="h-10 w-10 min-[701px]:h-12 min-[701px]:w-12 shrink-0 object-contain"
           />
-          <span>nido</span>
+          <span className="bg-gradient-to-r from-[#2E1065] via-[#2B3FE8] to-[#0284C7] bg-clip-text text-transparent">
+            nido
+          </span>
         </Link>
 
         <nav
@@ -67,7 +69,7 @@ export const Navbar: React.FC = () => {
               key={item.hash}
               to={`/${item.hash}`}
               onClick={(e) => handleAnchorClick(e, item.hash)}
-              className="whitespace-nowrap transition-colors hover:text-nido-blue"
+              className="whitespace-nowrap transition-colors hover:text-[#5B21B6]"
             >
               {item.label}
             </Link>
@@ -79,7 +81,7 @@ export const Navbar: React.FC = () => {
             href={CLIENT_LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[14px] font-semibold text-nido-ink transition-colors hover:text-nido-blue"
+            className="text-[14px] font-semibold text-nido-ink transition-colors hover:text-[#5B21B6]"
           >
             Login
           </a>
@@ -87,7 +89,7 @@ export const Navbar: React.FC = () => {
           <Link
             to="/#workflow"
             onClick={(e) => handleAnchorClick(e, '#workflow')}
-            className="hidden min-[701px]:inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-5 py-[13px] text-[14px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
+            className="hidden min-[701px]:inline-flex items-center justify-center rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-5 py-[13px] text-[14px] font-semibold text-white shadow-cta transition duration-200 hover:-translate-y-[3px] hover:brightness-110"
           >
             Explore demo
           </Link>
@@ -128,7 +130,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/#workflow"
               onClick={(e) => handleAnchorClick(e, '#workflow')}
-              className="inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-5 py-3.5 text-[14px] font-semibold text-white transition hover:bg-brand-600"
+              className="inline-flex items-center justify-center rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-5 py-3.5 text-[14px] font-semibold text-white shadow-cta transition hover:brightness-110"
             >
               Explore demo
             </Link>

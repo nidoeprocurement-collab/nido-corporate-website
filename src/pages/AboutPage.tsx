@@ -38,7 +38,7 @@ export const AboutPage: React.FC = () => {
         description="Learn about NIDO Technologies, our mission, vision, and approach to building structured procurement management software."
       />
 
-      <section className="border-b border-nido-line bg-white py-16 sm:py-20">
+      <section className="border-b border-[#E3DFF5] bg-gradient-to-b from-white to-[#F7F5FF] py-16 sm:py-20">
         <div className="nido-container">
           <div className="max-w-3xl">
             <p className="nido-eyebrow text-nido-blue">About NIDO Technologies</p>
@@ -76,7 +76,7 @@ export const AboutPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-12 rounded-[20px] bg-nido-ink p-8 text-white sm:p-10">
+          <div className="mt-12 rounded-[20px] bg-gradient-to-br from-[#0A0F29] via-[#1B1D5C] to-[#4C1D95] p-8 text-white shadow-elevated sm:p-10">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <h2 className="font-display text-2xl font-bold">

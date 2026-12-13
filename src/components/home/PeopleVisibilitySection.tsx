@@ -118,11 +118,11 @@ export const PeopleVisibilitySection: React.FC = () => {
   };
 
   return (
-    <section id="people" className="bg-white py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]">
+    <section id="people" className="bg-[#FAF9FF] py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]">
       <div className="nido-container">
         <div className="mb-7 min-[701px]:mb-11 flex flex-col min-[701px]:flex-row min-[701px]:items-end justify-between gap-5 min-[701px]:gap-11">
           <div>
-            <p className="nido-eyebrow text-nido-blue mb-4">CONNECTED, WITH THE RIGHT CONTEXT</p>
+            <p className="nido-eyebrow text-[#6D28D9] mb-4">CONNECTED, WITH THE RIGHT CONTEXT</p>
             <h2 className="font-display text-[38px] min-[701px]:text-[40px] min-[1001px]:text-[48px] font-bold leading-[1.15] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-nido-ink">
               Different roles.
               <br />
@@ -157,10 +157,10 @@ export const PeopleVisibilitySection: React.FC = () => {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveRole(role.key)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
-                className={`rounded-pill border px-[13px] py-[11px] min-[701px]:px-[23px] min-[701px]:py-[13px] text-[11px] min-[701px]:text-[13px] font-semibold transition-colors ${
+                className={`rounded-pill border px-[13px] py-[11px] min-[701px]:px-[23px] min-[701px]:py-[13px] text-[11px] min-[701px]:text-[13px] font-semibold transition-all ${
                   isSelected
-                    ? 'border-nido-ink bg-nido-ink text-white'
-                    : 'border-nido-line bg-white text-nido-muted hover:border-nido-blue hover:text-nido-ink'
+                    ? 'border-transparent bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-cta'
+                    : 'border-[#DDD7FA] bg-white text-nido-muted hover:border-[#6D28D9] hover:text-nido-ink'
                 }`}
               >
                 {role.tabLabel}
@@ -174,10 +174,10 @@ export const PeopleVisibilitySection: React.FC = () => {
           id="role-panel"
           role="tabpanel"
           aria-labelledby={`tab-${roleData.key}`}
-          className="grid grid-cols-1 min-[701px]:grid-cols-2 gap-[30px] min-[1001px]:gap-[70px] rounded-[20px] bg-[#eef3ff] p-7 min-[701px]:p-[35px] min-[1001px]:p-[55px]"
+          className="grid grid-cols-1 min-[701px]:grid-cols-2 gap-[30px] min-[1001px]:gap-[70px] rounded-[20px] border border-[#DDD7FA] bg-gradient-to-br from-[#F2EEFF] via-[#EEF0FF] to-[#E8F4FF] p-7 min-[701px]:p-[35px] min-[1001px]:p-[55px] shadow-card"
         >
           <div>
-            <span className="nido-eyebrow text-nido-blue block">{roleData.kicker}</span>
+            <span className="nido-eyebrow text-[#6D28D9] block">{roleData.kicker}</span>
             <h3 className="my-[18px] font-display text-[28px] min-[701px]:text-[32px] font-bold leading-[1.3] tracking-[-1px] text-nido-ink">
               {roleData.titleLine1}
               <br />
@@ -192,7 +192,7 @@ export const PeopleVisibilitySection: React.FC = () => {
                 e.preventDefault();
                 scrollToAnchor('#workflow');
               }}
-              className="mt-5 inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-6 py-4 text-[13px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
+              className="mt-5 inline-flex items-center justify-center rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-6 py-4 text-[13px] font-semibold text-white shadow-cta transition duration-200 hover:-translate-y-[3px] hover:brightness-110"
             >
               Try the guided demo
             </a>
@@ -204,10 +204,10 @@ export const PeopleVisibilitySection: React.FC = () => {
               return (
                 <div
                   key={item.title}
-                  className="flex items-center gap-[15px] rounded-[10px] bg-white p-[15px] min-[701px]:p-5"
+                  className="flex items-center gap-[15px] rounded-[12px] border border-white/80 bg-white/95 p-[15px] min-[701px]:p-5 shadow-sm"
                 >
                   <span
-                    className="grid h-[39px] w-[39px] shrink-0 place-items-center rounded-[10px] bg-[#f1f5fc] text-nido-blue"
+                    className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-gradient-to-br from-[#F2EEFF] to-[#E8EEFF] text-[#5B21B6]"
                     aria-hidden="true"
                   >
                     <Icon className="h-5 w-5" />

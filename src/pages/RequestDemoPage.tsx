@@ -242,7 +242,7 @@ export const RequestDemoPage: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full rounded-[9px] bg-nido-blue px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
+                    className="w-full rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-6 py-3.5 text-sm font-semibold text-white shadow-cta transition hover:-translate-y-0.5 hover:brightness-110"
                   >
                     Submit Demo Request
                   </button>

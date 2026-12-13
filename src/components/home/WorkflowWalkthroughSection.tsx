@@ -47,33 +47,33 @@ export const WorkflowWalkthroughSection: React.FC = () => {
   return (
     <section
       id="workflow"
-      className="bg-nido-soft py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]"
+      className="bg-gradient-to-br from-[#0A0F29] via-[#16194E] to-[#341566] py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px] text-white"
     >
       <div className="nido-container grid grid-cols-1 min-[701px]:grid-cols-[0.9fr_1.1fr] items-center gap-[30px] min-[701px]:gap-[35px] min-[1001px]:gap-20">
         <div>
-          <p className="nido-eyebrow text-nido-blue mb-4">LESS FOLLOW-UP. MORE FLOW.</p>
-          <h2 className="font-display text-[38px] min-[701px]:text-[40px] min-[1001px]:text-[48px] font-bold leading-[1.15] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-nido-ink">
+          <p className="nido-eyebrow text-nido-lime mb-4">LESS FOLLOW-UP. MORE FLOW.</p>
+          <h2 className="font-display text-[38px] min-[701px]:text-[40px] min-[1001px]:text-[48px] font-bold leading-[1.15] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-white">
             See the work.
             <br />
-            <span className="nido-serif-accent">Move it forward.</span>
+            <span className="nido-serif-accent text-nido-lime">Move it forward.</span>
           </h2>
-          <p className="mt-6 max-w-full min-[701px]:max-w-[350px] text-[15px] min-[701px]:text-[16px] leading-[1.8] text-nido-muted">
+          <p className="mt-6 max-w-full min-[701px]:max-w-[350px] text-[15px] min-[701px]:text-[16px] leading-[1.8] text-[#C8CEEC]">
             Follow a sample order from a client request to vendor confirmation. Try a cancellation
             to see the order return to the review queue.
           </p>
-          <p className="mt-4 text-[10px] font-semibold tracking-[1px] text-nido-muted">
+          <p className="mt-4 text-[10px] font-semibold tracking-[1px] text-[#9BA4D0]">
             INTERACTIVE DEMO · SAMPLE DATA ONLY
           </p>
           <button
             type="button"
             onClick={handleReset}
-            className="mt-3 border-b border-[#aebbd5] pb-1 text-[13px] font-semibold text-nido-ink transition-colors hover:border-nido-blue hover:text-nido-blue"
+            className="mt-3 border-b border-nido-lime/60 pb-1 text-[13px] font-semibold text-nido-lime transition-colors hover:border-white hover:text-white"
           >
             Reset walkthrough
           </button>
         </div>
 
-        <div className="rounded-panel border border-nido-line bg-white px-[17px] py-5 min-[701px]:p-5 min-[1001px]:p-7 shadow-elevated">
+        <div className="rounded-panel border border-white/15 bg-white px-[17px] py-5 min-[701px]:p-5 min-[1001px]:p-7 text-nido-ink shadow-[0_28px_64px_rgba(5,8,25,0.48)]">
           <div className="flex items-center justify-between border-b border-nido-line pb-5 text-[12px] min-[701px]:text-[13px] font-semibold text-nido-ink">
             <span>Order walkthrough</span>
             <span className="rounded-[5px] bg-nido-tint-blue px-2 py-1 text-[9px] min-[701px]:text-[10px] font-semibold text-nido-blue">
@@ -189,7 +189,7 @@ export const WorkflowWalkthroughSection: React.FC = () => {
               id="advance"
               disabled={stepState === 2}
               onClick={handleAdvance}
-              className="inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-[17px] py-[13px] text-[12px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta disabled:cursor-default disabled:opacity-65 disabled:transform-none disabled:shadow-none"
+              className="inline-flex items-center justify-center rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-[17px] py-[13px] text-[12px] font-semibold text-white shadow-cta transition duration-200 hover:-translate-y-[3px] hover:brightness-110 disabled:cursor-default disabled:opacity-65 disabled:transform-none disabled:shadow-none"
             >
               {advanceLabel}
             </button>

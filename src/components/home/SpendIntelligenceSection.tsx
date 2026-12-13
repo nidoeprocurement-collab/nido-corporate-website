@@ -34,9 +34,13 @@ const MetricBar: React.FC<MetricBarProps> = ({ label, value, max, note, alternat
         <span className="text-nido-ink">{label}</span>
         <strong className="whitespace-nowrap font-bold text-nido-ink">{formatInr(value)}</strong>
       </div>
-      <div className="h-2 overflow-hidden rounded-[5px] bg-[#edf1f8]">
+      <div className="h-2 overflow-hidden rounded-[5px] bg-[#eceaf8]">
         <div
-          className={`h-full rounded-[5px] ${alternateColor ? 'bg-[#8ba2f5]' : 'bg-nido-blue'}`}
+          className={`h-full rounded-[5px] ${
+            alternateColor
+              ? 'bg-gradient-to-r from-[#8B5CF6] to-[#6366F1]'
+              : 'bg-gradient-to-r from-[#5B21B6] to-nido-blue'
+          }`}
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -169,12 +173,12 @@ export const SpendIntelligenceSection: React.FC = () => {
   return (
     <section
       id="intelligence"
-      className="bg-nido-tint-mist py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]"
+      className="bg-gradient-to-b from-[#F4F1FC] to-[#ECE9FA] py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]"
     >
       <div className="nido-container">
         <div className="mb-7 min-[701px]:mb-11 flex flex-col min-[701px]:flex-row min-[701px]:items-end justify-between gap-5 min-[701px]:gap-11">
           <div>
-            <p className="nido-eyebrow text-nido-blue mb-4">PURCHASE INTELLIGENCE</p>
+            <p className="nido-eyebrow text-[#6D28D9] mb-4">PURCHASE INTELLIGENCE</p>
             <h2 className="font-display text-[38px] min-[701px]:text-[40px] min-[1001px]:text-[48px] font-bold leading-[1.15] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-nido-ink">
               Know where it goes.
               <br />
@@ -188,9 +192,9 @@ export const SpendIntelligenceSection: React.FC = () => {
         </div>
 
         {/* Disclaimer banner */}
-        <div className="mb-6 flex flex-col min-[1001px]:flex-row min-[1001px]:items-center justify-between gap-1.5 min-[1001px]:gap-5 rounded-[10px] border border-[#d3dcff] bg-[#e8edff] px-5 py-4 text-[12px] min-[701px]:text-[13px] leading-[1.7] text-nido-ink">
-          <strong>Interactive dashboard · Illustrative data</strong>
-          <span className="text-[#56668a]">
+        <div className="mb-6 flex flex-col min-[1001px]:flex-row min-[1001px]:items-center justify-between gap-1.5 min-[1001px]:gap-5 rounded-[12px] border border-[#DDD7FA] bg-white/80 backdrop-blur-sm px-5 py-4 text-[12px] min-[701px]:text-[13px] leading-[1.7] text-nido-ink shadow-sm">
+          <strong className="text-[#4C1D95]">Interactive dashboard · Illustrative data</strong>
+          <span className="text-nido-muted">
             Sample purchases, budgets and quotes. No live client data or guaranteed savings.
           </span>
         </div>
@@ -198,7 +202,7 @@ export const SpendIntelligenceSection: React.FC = () => {
         {/* Toolbar */}
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div
-            className="flex w-full min-[701px]:w-fit gap-[5px] rounded-[9px] bg-[#e8edf7] p-[5px]"
+            className="flex w-full min-[701px]:w-fit gap-[5px] rounded-[10px] border border-[#DCD6F7] bg-white/80 p-[5px]"
             role="group"
             aria-label="Dashboard view"
           >
@@ -206,10 +210,10 @@ export const SpendIntelligenceSection: React.FC = () => {
               type="button"
               aria-pressed={dashboardView === 'overview'}
               onClick={() => setDashboardView('overview')}
-              className={`flex-1 min-[701px]:flex-none rounded-[6px] px-2 min-[701px]:px-[15px] py-3 min-[701px]:py-[11px] text-[12px] min-[701px]:text-[13px] font-semibold transition-colors ${
+              className={`flex-1 min-[701px]:flex-none rounded-[7px] px-2 min-[701px]:px-[15px] py-3 min-[701px]:py-[11px] text-[12px] min-[701px]:text-[13px] font-semibold transition-all ${
                 dashboardView === 'overview'
-                  ? 'bg-white text-nido-blue shadow-[0_2px_6px_rgba(20,35,66,0.05)]'
-                  : 'bg-transparent text-[#5b6b8a] hover:text-nido-ink'
+                  ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
+                  : 'bg-transparent text-nido-muted hover:text-nido-ink'
               }`}
             >
               Purchase dashboard
@@ -218,10 +222,10 @@ export const SpendIntelligenceSection: React.FC = () => {
               type="button"
               aria-pressed={dashboardView === 'savings'}
               onClick={() => setDashboardView('savings')}
-              className={`flex-1 min-[701px]:flex-none rounded-[6px] px-2 min-[701px]:px-[15px] py-3 min-[701px]:py-[11px] text-[12px] min-[701px]:text-[13px] font-semibold transition-colors ${
+              className={`flex-1 min-[701px]:flex-none rounded-[7px] px-2 min-[701px]:px-[15px] py-3 min-[701px]:py-[11px] text-[12px] min-[701px]:text-[13px] font-semibold transition-all ${
                 dashboardView === 'savings'
-                  ? 'bg-white text-nido-blue shadow-[0_2px_6px_rgba(20,35,66,0.05)]'
-                  : 'bg-transparent text-[#5b6b8a] hover:text-nido-ink'
+                  ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
+                  : 'bg-transparent text-nido-muted hover:text-nido-ink'
               }`}
             >
               Cost opportunities
@@ -315,7 +319,7 @@ export const SpendIntelligenceSection: React.FC = () => {
             </small>
           </article>
 
-          <article className="rounded-xl border border-nido-ink bg-gradient-to-br from-nido-ink to-[#1B2258] px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] text-nido-lime shadow-card">
+          <article className="rounded-xl border border-nido-ink bg-gradient-to-br from-[#0B102B] via-[#1B1D5C] to-[#3E1778] px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] text-nido-lime shadow-elevated">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#c1cce2]">
               Quote comparison opportunity
             </span>
@@ -372,7 +376,9 @@ export const SpendIntelligenceSection: React.FC = () => {
                         <div
                           title={`${item.label}: ${formatInr(item.value)}`}
                           className={`w-[min(100%,55px)] rounded-t-[6px] ${
-                            isLast ? 'bg-[#a7ce57]' : 'bg-nido-blue'
+                            isLast
+                              ? 'bg-gradient-to-t from-[#C4993B] to-nido-lime'
+                              : 'bg-gradient-to-t from-nido-blue to-[#7C3AED]'
                           }`}
                           style={{ height: `${barHeightPx}px` }}
                         />
@@ -404,7 +410,7 @@ export const SpendIntelligenceSection: React.FC = () => {
                 </div>
 
                 <div
-                  className="mb-[18px] flex w-fit gap-[5px] rounded-[9px] bg-[#e8edf7] p-[5px]"
+                  className="mb-[18px] flex w-fit gap-[5px] rounded-[9px] bg-[#F2EEFF] p-[5px]"
                   role="group"
                   aria-label="Spend breakdown"
                 >
@@ -412,10 +418,10 @@ export const SpendIntelligenceSection: React.FC = () => {
                     type="button"
                     aria-pressed={breakdownMode === 'category'}
                     onClick={() => setBreakdownMode('category')}
-                    className={`rounded-[6px] px-[13px] py-2 text-[12px] font-semibold transition-colors ${
+                    className={`rounded-[6px] px-[13px] py-2 text-[12px] font-semibold transition-all ${
                       breakdownMode === 'category'
-                        ? 'bg-white text-nido-blue shadow-[0_2px_6px_rgba(20,35,66,0.05)]'
-                        : 'bg-transparent text-[#5b6b8a] hover:text-nido-ink'
+                        ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
+                        : 'bg-transparent text-nido-muted hover:text-nido-ink'
                     }`}
                   >
                     Category
@@ -424,10 +430,10 @@ export const SpendIntelligenceSection: React.FC = () => {
                     type="button"
                     aria-pressed={breakdownMode === 'department'}
                     onClick={() => setBreakdownMode('department')}
-                    className={`rounded-[6px] px-[13px] py-2 text-[12px] font-semibold transition-colors ${
+                    className={`rounded-[6px] px-[13px] py-2 text-[12px] font-semibold transition-all ${
                       breakdownMode === 'department'
-                        ? 'bg-white text-nido-blue shadow-[0_2px_6px_rgba(20,35,66,0.05)]'
-                        : 'bg-transparent text-[#5b6b8a] hover:text-nido-ink'
+                        ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
+                        : 'bg-transparent text-nido-muted hover:text-nido-ink'
                     }`}
                   >
                     Department

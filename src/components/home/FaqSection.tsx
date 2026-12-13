@@ -25,10 +25,10 @@ const FAQ_ITEMS = [
 
 export const FaqSection: React.FC = () => {
   return (
-    <section className="bg-white py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]">
-      <div className="nido-container grid grid-cols-1 min-[701px]:grid-cols-[1fr_1.2fr] gap-6 min-[701px]:gap-10 min-[1001px]:gap-20 border-t border-nido-line pt-[50px] min-[701px]:pt-[70px]">
+    <section className="bg-[#FAF9FF] py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]">
+      <div className="nido-container grid grid-cols-1 min-[701px]:grid-cols-[1fr_1.2fr] gap-6 min-[701px]:gap-10 min-[1001px]:gap-20 border-t border-[#E4E0F5] pt-[50px] min-[701px]:pt-[70px]">
         <div>
-          <p className="nido-eyebrow text-nido-blue mb-4">A LITTLE MORE CONTEXT</p>
+          <p className="nido-eyebrow text-[#6D28D9] mb-4">A LITTLE MORE CONTEXT</p>
           <h2 className="font-display text-[38px] min-[701px]:text-[40px] min-[1001px]:text-[48px] font-bold leading-[1.15] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-nido-ink">
             Good questions.
             <br />
@@ -40,12 +40,12 @@ export const FaqSection: React.FC = () => {
           {FAQ_ITEMS.map((item) => (
             <details
               key={item.question}
-              className="group border-b border-nido-line py-[22px] first:pt-0"
+              className="group border-b border-[#E4E0F5] py-[22px] first:pt-0"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[15px] font-semibold text-nido-ink [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <span
-                  className="shrink-0 text-[20px] font-normal leading-none text-nido-blue"
+                  className="shrink-0 text-[20px] font-normal leading-none text-[#6D28D9]"
                   aria-hidden="true"
                 >
                   <span className="group-open:hidden">+</span>

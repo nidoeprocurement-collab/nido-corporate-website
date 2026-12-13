@@ -135,14 +135,14 @@ export const DemoEnquirySection: React.FC = () => {
     : `mailto:${RECIPIENT_EMAIL}`;
 
   return (
-    <section className="bg-white pb-[60px] min-[701px]:pb-[75px] min-[1001px]:pb-[100px]">
+    <section className="bg-[#F4F1FC] py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]">
       <div className="nido-container">
         <div
           id="contact-demo"
-          className="scroll-mt-[110px] grid grid-cols-1 min-[701px]:grid-cols-[1fr_1.15fr] gap-[25px] min-[701px]:gap-[30px] min-[1001px]:gap-[65px] rounded-[18px] border border-nido-line bg-white px-5 py-6 min-[701px]:p-[30px] min-[1001px]:p-[45px]"
+          className="scroll-mt-[110px] grid grid-cols-1 min-[701px]:grid-cols-[1fr_1.15fr] gap-[25px] min-[701px]:gap-[30px] min-[1001px]:gap-[65px] rounded-[20px] border border-[#DDD7FA] bg-white px-5 py-6 min-[701px]:p-[30px] min-[1001px]:p-[45px] shadow-elevated"
         >
           <div>
-            <p className="nido-eyebrow text-nido-blue mb-4">LET’S TALK ABOUT YOUR WORKSPACE</p>
+            <p className="nido-eyebrow text-[#6D28D9] mb-4">LET’S TALK ABOUT YOUR WORKSPACE</p>
             <h2 className="font-display text-[31px] min-[701px]:text-[32px] min-[1001px]:text-[38px] font-bold leading-[1.15] tracking-[-1.5px] text-nido-ink">
               A demo built around
               <br />
@@ -300,7 +300,7 @@ export const DemoEnquirySection: React.FC = () => {
 
             <button
               type="submit"
-              className="inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-6 py-4 text-[13px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
+              className="inline-flex items-center justify-center rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-6 py-4 text-[13px] font-semibold text-white shadow-cta transition duration-200 hover:-translate-y-[3px] hover:brightness-110"
             >
               Prepare demo enquiry
             </button>

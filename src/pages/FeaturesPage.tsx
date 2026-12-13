@@ -62,7 +62,7 @@ export const FeaturesPage: React.FC = () => {
         description="Explore 12 structured feature categories of the NIDO Procurement Management Platform."
       />
 
-      <section className="border-b border-nido-line bg-white py-16 sm:py-20">
+      <section className="border-b border-[#E3DFF5] bg-gradient-to-b from-white to-[#F7F5FF] py-16 sm:py-20">
         <div className="nido-container">
           <div className="max-w-3xl">
             <p className="nido-eyebrow text-nido-blue">Platform Capabilities</p>
@@ -101,7 +101,7 @@ export const FeaturesPage: React.FC = () => {
         <div className="nido-container mt-12 flex justify-center">
           <Link
             to="/request-demo"
-            className="inline-flex items-center gap-2 rounded-[9px] bg-nido-blue px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
+            className="inline-flex items-center gap-2 rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-6 py-3.5 text-sm font-semibold text-white shadow-cta transition hover:-translate-y-0.5 hover:brightness-110"
           >
             Request a Demo
             <ArrowRight className="h-4 w-4" />
