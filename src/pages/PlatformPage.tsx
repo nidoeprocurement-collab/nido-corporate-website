@@ -104,11 +104,11 @@ export const PlatformPage: React.FC = () => {
               </p>
             </div>
             <Link
-              to="/demo"
+              to="/#workflow"
               className="inline-flex shrink-0 items-center gap-2 rounded-[9px] bg-nido-blue px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
             >
               <Play className="h-4 w-4 fill-current" />
-              Try All Modules in Demo
+              Explore Workflow Demo
             </Link>
           </div>
         </div>

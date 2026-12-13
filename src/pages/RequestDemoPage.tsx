@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { CheckCircle2, Play } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 
 interface DemoFormState {
@@ -66,22 +65,6 @@ export const RequestDemoPage: React.FC = () => {
               Share your procurement priorities and our team will walk you through catalogue
               governance, multi-vendor comparison, approvals, POs, stock, and finance.
             </p>
-
-            <div className="mt-8 rounded-card border border-nido-line bg-white p-6 shadow-card">
-              <h2 className="font-display text-sm font-bold text-nido-ink">
-                Prefer to explore right now?
-              </h2>
-              <p className="mt-1.5 text-sm text-nido-muted">
-                Launch our interactive browser sandbox immediately using fictional sample data.
-              </p>
-              <Link
-                to="/demo"
-                className="mt-4 inline-flex items-center gap-2 rounded-[9px] bg-nido-tint-blue px-4 py-2.5 text-sm font-semibold text-nido-blue transition hover:bg-brand-100"
-              >
-                <Play className="h-4 w-4 fill-current" />
-                Open Interactive Demo
-              </Link>
-            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -114,12 +97,6 @@ export const RequestDemoPage: React.FC = () => {
                     >
                       Submit Another Request
                     </button>
-                    <Link
-                      to="/demo"
-                      className="rounded-[9px] bg-nido-blue px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600"
-                    >
-                      Launch Interactive Demo
-                    </Link>
                   </div>
                 </div>
               ) : (

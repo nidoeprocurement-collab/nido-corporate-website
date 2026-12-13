@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
+import { scrollToAnchor } from '../../utils/anchorNavigation';
 
 export const ClosingCtaSection: React.FC = () => {
   return (
@@ -24,13 +25,17 @@ export const ClosingCtaSection: React.FC = () => {
           </h2>
 
           <div className="flex flex-col items-center gap-4">
-            <Link
-              to="/demo"
+            <a
+              href="#workflow"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToAnchor('#workflow');
+              }}
               className="inline-flex items-center justify-center gap-6 rounded-[9px] bg-nido-lime px-6 py-4 text-[14px] font-semibold text-nido-ink transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
             >
               <span>Experience Nido</span>
               <Plus className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </a>
 
             <p className="text-[12px] text-[#c9d4ff]">
               Explore the workflow. See the possibilities.

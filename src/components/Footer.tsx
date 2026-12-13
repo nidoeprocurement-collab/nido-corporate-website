@@ -7,10 +7,13 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   const { pathname, hash } = useLocation();
 
-  const handlePlatformClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === '/' && hash === '#platform') {
+  const handleAnchorClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    targetHash: string
+  ) => {
+    if (pathname === '/' && hash === targetHash) {
       event.preventDefault();
-      scrollToAnchor('#platform');
+      scrollToAnchor(targetHash);
     }
   };
 
@@ -41,12 +44,16 @@ export const Footer: React.FC = () => {
           >
             <Link
               to="/#platform"
-              onClick={handlePlatformClick}
+              onClick={(e) => handleAnchorClick(e, '#platform')}
               className="transition-colors hover:text-nido-blue"
             >
               Platform
             </Link>
-            <Link to="/demo" className="transition-colors hover:text-nido-blue">
+            <Link
+              to="/#workflow"
+              onClick={(e) => handleAnchorClick(e, '#workflow')}
+              className="transition-colors hover:text-nido-blue"
+            >
               Demo
             </Link>
             <a

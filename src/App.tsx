@@ -15,9 +15,6 @@ const FeaturesPage = lazy(() =>
 const SolutionsPage = lazy(() =>
   import('./pages/SolutionsPage').then((m) => ({ default: m.SolutionsPage }))
 );
-const InteractiveDemoPage = lazy(() =>
-  import('./pages/InteractiveDemoPage').then((m) => ({ default: m.InteractiveDemoPage }))
-);
 const RequestDemoPage = lazy(() =>
   import('./pages/RequestDemoPage').then((m) => ({ default: m.RequestDemoPage }))
 );
@@ -48,7 +45,6 @@ export const App: React.FC = () => {
             <Route path="/platform" element={<PlatformPage />} />
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
-            <Route path="/demo" element={<InteractiveDemoPage />} />
             <Route path="/request-demo" element={<RequestDemoPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />

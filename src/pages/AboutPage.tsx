@@ -89,10 +89,10 @@ export const AboutPage: React.FC = () => {
               </div>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  to="/demo"
+                  to="/#workflow"
                   className="inline-flex items-center gap-2 rounded-[9px] bg-nido-lime px-5 py-3 text-sm font-semibold text-nido-ink transition hover:-translate-y-0.5 hover:shadow-cta"
                 >
-                  Launch Interactive Demo
+                  Explore Workflow Demo
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link

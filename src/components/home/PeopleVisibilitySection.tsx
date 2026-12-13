@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { BarChart3, Layers, Package, ShieldCheck, ShoppingBag, Users } from 'lucide-react';
+import { scrollToAnchor } from '../../utils/anchorNavigation';
 
 type RoleKey = 'client' | 'team' | 'vendor';
 
@@ -186,12 +186,16 @@ export const PeopleVisibilitySection: React.FC = () => {
             <p className="max-w-[400px] text-[14px] min-[701px]:text-[15px] leading-[1.8] text-nido-muted">
               {roleData.copy}
             </p>
-            <Link
-              to="/demo"
+            <a
+              href="#workflow"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToAnchor('#workflow');
+              }}
               className="mt-5 inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-6 py-4 text-[13px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
             >
               Try the guided demo
-            </Link>
+            </a>
           </div>
 
           <div className="flex flex-col justify-center gap-3">

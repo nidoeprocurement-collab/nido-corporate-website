@@ -6,7 +6,6 @@ import { Footer } from '../components/Footer';
 import { Layout } from '../components/Layout';
 import { HomePage } from '../pages/HomePage';
 import { AboutPage } from '../pages/AboutPage';
-import { InteractiveDemoPage } from '../pages/InteractiveDemoPage';
 import { RequestDemoPage } from '../pages/RequestDemoPage';
 import pkg from '../../package.json';
 
@@ -199,7 +198,10 @@ describe('Stage 2 Navigation, Footer & Anchor Routing', () => {
       'href',
       '/#platform'
     );
-    expect(within(footerNav).getByRole('link', { name: 'Demo' })).toHaveAttribute('href', '/demo');
+    expect(within(footerNav).getByRole('link', { name: 'Demo' })).toHaveAttribute(
+      'href',
+      '/#workflow'
+    );
     expect(within(footerNav).getByRole('link', { name: 'Login' })).toHaveAttribute(
       'href',
       'https://app.nidotechnologies.in'
@@ -215,24 +217,6 @@ describe('Stage 2 Navigation, Footer & Anchor Routing', () => {
 
     const year = String(new Date().getFullYear());
     expect(screen.getByText(new RegExp(`©\\s*${year}\\s*NIDO Technologies`, 'i'))).toBeInTheDocument();
-  });
-
-  it('preserves the /demo route and renders InteractiveDemoPage', () => {
-    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-
-    render(
-      <MemoryRouter initialEntries={['/demo']}>
-        <Layout>
-          <Routes>
-            <Route path="/demo" element={<InteractiveDemoPage />} />
-          </Routes>
-        </Layout>
-      </MemoryRouter>
-    );
-
-    expect(
-      screen.getByText(/Interactive Platform Demo — Fictional Sample Data Only/i)
-    ).toBeInTheDocument();
   });
 });
 
@@ -303,7 +287,10 @@ describe('Stage 3 HomePage Interactive Sections', () => {
     fireEvent.click(summary);
     expect(details).toHaveAttribute('open');
 
-    expect(screen.getByRole('link', { name: /Experience Nido/i })).toHaveAttribute('href', '/demo');
+    expect(screen.getByRole('link', { name: /Experience Nido/i })).toHaveAttribute(
+      'href',
+      '#workflow'
+    );
     expect(screen.getByRole('link', { name: /Request a personal demo/i })).toHaveAttribute(
       'href',
       '/request-demo'

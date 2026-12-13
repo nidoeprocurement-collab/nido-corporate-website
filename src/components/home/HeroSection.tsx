@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Check, Layers, Package, Plus } from 'lucide-react';
 import { scrollToAnchor } from '../../utils/anchorNavigation';
 
@@ -33,13 +32,17 @@ export const HeroSection: React.FC = () => {
           </p>
 
           <div className="mt-7 mb-9 flex flex-wrap items-center gap-5 min-[701px]:gap-[25px]">
-            <Link
-              to="/demo"
+            <a
+              href="#workflow"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToAnchor('#workflow');
+              }}
               className="inline-flex items-center justify-center gap-5 min-[701px]:gap-7 rounded-[9px] border border-nido-blue bg-nido-blue px-5 min-[701px]:px-[25px] py-4 min-[701px]:py-[18px] text-[13px] min-[701px]:text-[15px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
             >
               <span>Step inside Nido</span>
               <Plus className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </a>
 
             <a
               href="#platform"

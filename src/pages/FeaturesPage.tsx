@@ -100,10 +100,10 @@ export const FeaturesPage: React.FC = () => {
 
         <div className="nido-container mt-12 flex justify-center">
           <Link
-            to="/demo"
+            to="/request-demo"
             className="inline-flex items-center gap-2 rounded-[9px] bg-nido-blue px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
           >
-            Test These Features in the Interactive Demo
+            Request a Demo
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
