@@ -38,16 +38,15 @@ export const AboutPage: React.FC = () => {
         description="Learn about NIDO Technologies, our mission, vision, and approach to building structured procurement management software."
       />
 
-      <section className="bg-white border-b border-surface-border py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-nido-line bg-white py-16 sm:py-20">
+        <div className="nido-container">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
-              About NIDO Technologies
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-navy-900 sm:text-5xl">
-              Bringing discipline and visibility to modern procurement
+            <p className="nido-eyebrow text-nido-blue">About NIDO Technologies</p>
+            <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-1.5px] text-nido-ink sm:text-5xl">
+              Bringing discipline and visibility to{' '}
+              <span className="nido-serif-accent">modern procurement</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-ink-secondary sm:text-lg">
+            <p className="mt-5 text-base leading-[1.8] text-nido-muted sm:text-lg">
               NIDO Technologies develops the NIDO Procurement Management Platform—built for
               organizations that need structured catalogues, multi-vendor comparison, policy-driven
               approvals, inventory tracking, and financial control in one place.
@@ -56,34 +55,34 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-nido-soft py-16 sm:py-20">
+        <div className="nido-container">
           <div className="grid gap-6 md:grid-cols-2">
             {PILLARS.map((pillar) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-surface-border bg-white p-8 shadow-card"
+                className="rounded-card border border-nido-line bg-white p-8 shadow-card"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-nido-tint-blue text-nido-blue">
                   <pillar.icon className="h-5 w-5" />
                 </div>
-                <h2 className="mt-4 font-display text-xl font-bold text-navy-900">
+                <h2 className="mt-4 font-display text-xl font-bold text-nido-ink">
                   {pillar.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-2.5 text-sm leading-[1.8] text-nido-muted">
                   {pillar.description}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border border-surface-border bg-navy-900 p-8 text-white sm:p-10">
+          <div className="mt-12 rounded-[20px] bg-nido-ink p-8 text-white sm:p-10">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <h2 className="font-display text-2xl font-bold">
                   See our procurement philosophy in action
                 </h2>
-                <p className="mt-2 text-sm text-slate-300">
+                <p className="mt-2 text-sm leading-[1.8] text-[#c1cce2]">
                   Explore the interactive demo to walk through how NIDO connects catalogues,
                   vendors, approvals, POs, stock, and finance.
                 </p>
@@ -91,14 +90,14 @@ export const AboutPage: React.FC = () => {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/demo"
-                  className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-600"
+                  className="inline-flex items-center gap-2 rounded-[9px] bg-nido-lime px-5 py-3 text-sm font-semibold text-nido-ink transition hover:-translate-y-0.5 hover:shadow-cta"
                 >
                   Launch Interactive Demo
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center rounded-xl border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+                  className="inline-flex items-center rounded-[9px] border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
                   Contact Us
                 </Link>

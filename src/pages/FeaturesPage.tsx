@@ -62,16 +62,15 @@ export const FeaturesPage: React.FC = () => {
         description="Explore 12 structured feature categories of the NIDO Procurement Management Platform."
       />
 
-      <section className="border-b border-surface-border bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-nido-line bg-white py-16 sm:py-20">
+        <div className="nido-container">
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
-              Platform Capabilities
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-navy-900 sm:text-5xl">
-              Comprehensive procurement features built for operational clarity
+            <p className="nido-eyebrow text-nido-blue">Platform Capabilities</p>
+            <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-1.5px] text-nido-ink sm:text-5xl">
+              Comprehensive procurement features built for{' '}
+              <span className="nido-serif-accent">operational clarity</span>
             </h1>
-            <p className="mt-4 text-base text-ink-secondary sm:text-lg">
+            <p className="mt-4 text-base leading-[1.8] text-nido-muted sm:text-lg">
               Every capability is designed to reduce manual coordination and keep purchasing,
               inventory, and finance synchronized.
             </p>
@@ -79,18 +78,18 @@ export const FeaturesPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+      <section className="bg-nido-soft py-16 sm:py-20">
+        <div className="nido-container grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURE_CATEGORIES.map((category) => (
             <div
               key={category.title}
-              className="rounded-2xl border border-surface-border bg-white p-6 shadow-card"
+              className="rounded-card border border-nido-line bg-white p-6 shadow-card"
             >
-              <h2 className="font-display text-base font-bold text-navy-900">{category.title}</h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-ink-secondary">
+              <h2 className="font-display text-base font-bold text-nido-ink">{category.title}</h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-nido-muted">
                 {category.items.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-nido-blue" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -99,10 +98,10 @@ export const FeaturesPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="mx-auto mt-12 flex max-w-7xl justify-center px-4 sm:px-6 lg:px-8">
+        <div className="nido-container mt-12 flex justify-center">
           <Link
             to="/demo"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-600"
+            className="inline-flex items-center gap-2 rounded-[9px] bg-nido-blue px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
           >
             Test These Features in the Interactive Demo
             <ArrowRight className="h-4 w-4" />

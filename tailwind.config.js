@@ -4,27 +4,43 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Reference design tokens
+        nido: {
+          blue: '#2449ec',
+          ink: '#142342',
+          muted: '#627086',
+          lime: '#d9fc75',
+          line: '#e1e6f0',
+          soft: '#f3f6fc',
+          'tint-blue': '#eaf0ff',
+          'tint-indigo': '#eef2ff',
+          'tint-mist': '#f6f8fd',
+        },
+        // Preserved semantic tokens mapped to the reference palette
         navy: {
           950: '#091222',
-          900: '#101D36',
-          800: '#17284A',
-          700: '#21365F',
+          900: '#142342',
+          800: '#1c2f57',
+          700: '#273f6e',
         },
         brand: {
-          600: '#1C57B0',
-          500: '#246BCE',
-          400: '#4587DF',
-          100: '#D6E6FA',
-          50: '#EAF2FC',
+          600: '#1b3cd1',
+          500: '#2449ec',
+          400: '#4a6cf2',
+          100: '#d8e4ff',
+          50: '#eaf0ff',
         },
         surface: {
-          bg: '#F3F6FA',
-          card: '#FFFFFF',
-          border: '#E2E8F0',
+          bg: '#f3f6fc',
+          card: '#ffffff',
+          border: '#e1e6f0',
+          tint: '#f6f8fd',
         },
         ink: {
-          primary: '#17243A',
-          secondary: '#667085',
+          DEFAULT: '#142342',
+          primary: '#142342',
+          secondary: '#627086',
+          muted: '#627086',
         },
         success: {
           600: '#16A36A',
@@ -32,12 +48,25 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', '"Manrope"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'Arial', 'system-ui', 'sans-serif'],
+        display: ['"Manrope"', 'Arial', 'system-ui', 'sans-serif'],
+        serif: ['Georgia', '"Times New Roman"', 'serif'],
+      },
+      borderRadius: {
+        card: '14px',
+        panel: '16px',
+        hero: '28px',
+        pill: '30px',
+      },
+      maxWidth: {
+        nido: '1400px',
       },
       boxShadow: {
-        card: '0 1px 3px rgba(16, 29, 54, 0.06), 0 8px 24px rgba(16, 29, 54, 0.04)',
-        elevated: '0 12px 32px rgba(16, 29, 54, 0.09)',
+        card: '0 1px 3px rgba(20, 35, 66, 0.05), 0 8px 24px rgba(20, 35, 66, 0.04)',
+        elevated: '0 18px 50px rgba(35, 55, 93, 0.08)',
+        workspace: '0 25px 45px rgba(40, 76, 166, 0.13)',
+        floating: '0 10px 30px rgba(40, 76, 166, 0.07)',
+        cta: '0 8px 22px rgba(36, 73, 236, 0.15)',
       },
     },
   },

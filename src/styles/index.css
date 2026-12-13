@@ -2,15 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --blue: #2449ec;
+  --ink: #142342;
+  --muted: #627086;
+  --lime: #d9fc75;
+  --line: #e1e6f0;
+  --soft: #f3f6fc;
+  --tint-blue: #eaf0ff;
+  --tint-indigo: #eef2ff;
+  --tint-mist: #f6f8fd;
+  --white: #ffffff;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 95px;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    background-color: #F3F6FA;
-    color: #17243A;
+    font-family: 'DM Sans', Arial, system-ui, sans-serif;
+    background-color: var(--soft);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Manrope', Arial, system-ui, sans-serif;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #86a3ff;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .nido-container {
+    @apply mx-auto w-full max-w-nido px-5 sm:px-8 lg:px-14;
+  }
+
+  .nido-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .nido-serif-accent {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

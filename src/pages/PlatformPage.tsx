@@ -89,24 +89,23 @@ export const PlatformPage: React.FC = () => {
         description="Explore all 9 integrated modules of the NIDO Procurement Management Platform from Master Catalogue to Reports & Audit Visibility."
       />
 
-      <section className="border-b border-surface-border bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-nido-line bg-white py-16 sm:py-20">
+        <div className="nido-container">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
-                Platform Architecture
-              </p>
-              <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-navy-900 sm:text-5xl">
-                Nine integrated modules built for end-to-end procurement
+              <p className="nido-eyebrow text-nido-blue">Platform Architecture</p>
+              <h1 className="mt-4 font-display text-4xl font-extrabold tracking-[-1.5px] text-nido-ink sm:text-5xl">
+                Nine integrated modules built for{' '}
+                <span className="nido-serif-accent">end-to-end procurement</span>
               </h1>
-              <p className="mt-4 text-base text-ink-secondary sm:text-lg">
+              <p className="mt-4 text-base leading-[1.8] text-nido-muted sm:text-lg">
                 Each module shares a single operational model so data flows cleanly from catalogue
                 selection to purchase orders, inventory, and financial reconciliation.
               </p>
             </div>
             <Link
               to="/demo"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-600"
+              className="inline-flex shrink-0 items-center gap-2 rounded-[9px] bg-nido-blue px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
             >
               <Play className="h-4 w-4 fill-current" />
               Try All Modules in Demo
@@ -115,31 +114,31 @@ export const PlatformPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+      <section className="bg-nido-soft py-16 sm:py-20">
+        <div className="nido-container grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((mod) => (
             <div
               key={mod.code}
-              className="flex flex-col justify-between rounded-2xl border border-surface-border bg-white p-6 shadow-card"
+              className="flex flex-col justify-between rounded-card border border-nido-line bg-white p-6 shadow-card"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-nido-tint-blue text-nido-blue">
                     <mod.icon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full bg-surface-bg px-2.5 py-1 text-xs font-semibold text-ink-secondary">
+                  <span className="rounded-full bg-nido-soft px-2.5 py-1 text-xs font-semibold text-nido-muted">
                     {mod.code}
                   </span>
                 </div>
-                <h2 className="mt-4 font-display text-lg font-bold text-navy-900">{mod.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{mod.benefit}</p>
+                <h2 className="mt-4 font-display text-lg font-bold text-nido-ink">{mod.title}</h2>
+                <p className="mt-2 text-sm leading-[1.8] text-nido-muted">{mod.benefit}</p>
               </div>
 
-              <div className="mt-5 rounded-xl border border-surface-border bg-surface-bg p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
+              <div className="mt-5 rounded-xl border border-nido-line bg-nido-tint-mist p-3.5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-nido-muted">
                   Module Highlights
                 </p>
-                <ul className="mt-2 space-y-1 text-xs font-medium text-navy-900">
+                <ul className="mt-2 space-y-1 text-xs font-medium text-nido-ink">
                   {mod.preview.map((line) => (
                     <li key={line}>• {line}</li>
                   ))}
@@ -149,19 +148,19 @@ export const PlatformPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-surface-border bg-white p-8 shadow-card sm:flex-row sm:items-center">
+        <div className="nido-container mt-12">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-card border border-nido-line bg-white p-8 shadow-card sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-display text-xl font-bold text-navy-900">
+              <h2 className="font-display text-xl font-bold text-nido-ink">
                 Want a guided walkthrough for your organization?
               </h2>
-              <p className="mt-1 text-sm text-ink-secondary">
+              <p className="mt-1 text-sm text-nido-muted">
                 Request a personalized session or test the workflow yourself in the sandbox.
               </p>
             </div>
             <Link
               to="/request-demo"
-              className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+              className="inline-flex items-center gap-2 rounded-[9px] bg-nido-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-nido-blue"
             >
               Request a Demo
               <ArrowRight className="h-4 w-4" />

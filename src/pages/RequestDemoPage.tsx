@@ -55,30 +55,28 @@ export const RequestDemoPage: React.FC = () => {
         description="Schedule a tailored demonstration of the NIDO Procurement Management Platform with NIDO Technologies."
       />
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section className="bg-nido-soft py-16 sm:py-20">
+        <div className="nido-container grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
-              Schedule a Walkthrough
-            </p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
-              Request a personalized NIDO demo
+            <p className="nido-eyebrow text-nido-blue">Schedule a Walkthrough</p>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-1.2px] text-nido-ink sm:text-4xl">
+              Request a personalized <span className="nido-serif-accent">NIDO demo</span>
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mt-4 text-sm leading-[1.8] text-nido-muted sm:text-base">
               Share your procurement priorities and our team will walk you through catalogue
               governance, multi-vendor comparison, approvals, POs, stock, and finance.
             </p>
 
-            <div className="mt-8 rounded-2xl border border-surface-border bg-white p-6 shadow-card">
-              <h2 className="font-display text-sm font-bold text-navy-900">
+            <div className="mt-8 rounded-card border border-nido-line bg-white p-6 shadow-card">
+              <h2 className="font-display text-sm font-bold text-nido-ink">
                 Prefer to explore right now?
               </h2>
-              <p className="mt-1.5 text-sm text-ink-secondary">
+              <p className="mt-1.5 text-sm text-nido-muted">
                 Launch our interactive browser sandbox immediately using fictional sample data.
               </p>
               <Link
                 to="/demo"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-500 hover:bg-brand-100"
+                className="mt-4 inline-flex items-center gap-2 rounded-[9px] bg-nido-tint-blue px-4 py-2.5 text-sm font-semibold text-nido-blue transition hover:bg-brand-100"
               >
                 <Play className="h-4 w-4 fill-current" />
                 Open Interactive Demo
@@ -87,22 +85,22 @@ export const RequestDemoPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-card sm:p-8">
+            <div className="rounded-[18px] border border-nido-line bg-white p-6 shadow-card sm:p-8">
               {submitted ? (
                 <div className="py-8 text-center" role="status">
                   <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-success-50 text-success-600">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
-                  <h2 className="mt-4 font-display text-2xl font-bold text-navy-900">
+                  <h2 className="mt-4 font-display text-2xl font-bold text-nido-ink">
                     Demo Request Received
                   </h2>
-                  <p className="mt-2 text-sm text-ink-secondary">
-                    Thank you, <span className="font-semibold text-navy-900">{form.fullName}</span>.
+                  <p className="mt-2 text-sm text-nido-muted">
+                    Thank you, <span className="font-semibold text-nido-ink">{form.fullName}</span>.
                     Your demo inquiry for{' '}
-                    <span className="font-semibold text-navy-900">{form.companyName}</span> has
+                    <span className="font-semibold text-nido-ink">{form.companyName}</span> has
                     been recorded in this website preview.
                   </p>
-                  <p className="mt-2 text-xs text-ink-secondary">
+                  <p className="mt-2 text-xs text-nido-muted">
                     (Frontend simulation mode — no external backend submission was sent.)
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -112,13 +110,13 @@ export const RequestDemoPage: React.FC = () => {
                         setForm(INITIAL_FORM);
                         setSubmitted(false);
                       }}
-                      className="rounded-xl border border-surface-border px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-surface-bg"
+                      className="rounded-[9px] border border-nido-line px-4 py-2 text-sm font-semibold text-nido-ink hover:border-nido-blue hover:text-nido-blue"
                     >
                       Submit Another Request
                     </button>
                     <Link
                       to="/demo"
-                      className="rounded-xl bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600"
+                      className="rounded-[9px] bg-nido-blue px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600"
                     >
                       Launch Interactive Demo
                     </Link>
@@ -267,7 +265,7 @@ export const RequestDemoPage: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600"
+                    className="w-full rounded-[9px] bg-nido-blue px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
                   >
                     Submit Demo Request
                   </button>

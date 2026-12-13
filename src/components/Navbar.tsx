@@ -1,127 +1,149 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { ArrowUpRight, Menu, Play, X } from 'lucide-react';
-import { NidoLogo } from './NidoLogo';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { scrollToAnchor } from '../utils/anchorNavigation';
 
-const NAV_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Us' },
-  { to: '/platform', label: 'Platform' },
-  { to: '/features', label: 'Features' },
-  { to: '/solutions', label: 'Solutions' },
-  { to: '/demo', label: 'Interactive Demo' },
-  { to: '/contact', label: 'Contact' },
-];
+const ANCHOR_LINKS = [
+  { hash: '#platform', label: 'Platform' },
+  { hash: '#intelligence', label: 'Spend intelligence' },
+  { hash: '#workflow', label: 'How it works' },
+  { hash: '#contact-demo', label: 'Contact' },
+] as const;
 
 export const CLIENT_LOGIN_URL = 'https://app.nidotechnologies.in';
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
+
+  const handleAnchorClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    targetHash: string
+  ) => {
+    setMobileOpen(false);
+    if (pathname === '/' && hash === targetHash) {
+      event.preventDefault();
+      scrollToAnchor(targetHash);
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-surface-border/80 bg-white/95 backdrop-blur-md no-print">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link to="/" aria-label="NIDO Technologies Home" className="min-w-0 shrink">
-          <NidoLogo variant="dark" showTagline />
+    <header className="sticky top-0 z-50 h-[76px] min-[701px]:h-[96px] border-b border-nido-line bg-[#fffffff5] backdrop-blur-[14px] no-print">
+      <div className="nido-container relative flex h-full items-center justify-between gap-4">
+        <Link
+          to="/"
+          aria-label="NIDO Technologies Home"
+          className="inline-flex shrink-0 items-center gap-[5px] min-[701px]:gap-[7px] font-display text-[30px] min-[701px]:text-[37px] font-extrabold leading-none tracking-[-2px] text-nido-ink transition-colors hover:text-nido-blue"
+        >
+          <img
+            src="/assets/nido-logo.png"
+            alt="NIDO Technologies Logo"
+            className="h-10 w-10 min-[701px]:h-12 min-[701px]:w-12 shrink-0 object-contain"
+          />
+          <span>nido</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
-          {NAV_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-brand-50 text-brand-500 font-semibold'
-                    : 'text-ink-primary hover:bg-surface-bg hover:text-brand-500'
-                }`
-              }
+        <nav
+          className="hidden min-[701px]:flex items-center gap-[18px] lg:gap-[34px] text-[14px] font-semibold text-nido-ink"
+          aria-label="Primary Navigation"
+        >
+          {ANCHOR_LINKS.map((item) => (
+            <Link
+              key={item.hash}
+              to={`/${item.hash}`}
+              onClick={(e) => handleAnchorClick(e, item.hash)}
+              className="whitespace-nowrap transition-colors hover:text-nido-blue"
             >
-              {item.to === '/demo' ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <Play className="h-3.5 w-3.5 fill-current" />
-                  {item.label}
-                </span>
-              ) : (
-                item.label
-              )}
-            </NavLink>
+              {item.label}
+            </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="flex items-center gap-[18px] min-[701px]:gap-[25px]">
           <a
             href={CLIENT_LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3.5 py-2 text-sm font-semibold text-navy-900 transition hover:border-brand-500 hover:text-brand-500"
+            className="text-[14px] font-semibold text-nido-ink transition-colors hover:text-nido-blue"
           >
             Login
-            <ArrowUpRight className="h-4 w-4" />
           </a>
-          <Link
-            to="/request-demo"
-            className="inline-flex items-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600"
-          >
-            Request a Demo
-          </Link>
-        </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-surface-border p-2 text-navy-900 lg:hidden"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <Link
+            to="/#workflow"
+            onClick={(e) => handleAnchorClick(e, '#workflow')}
+            className="hidden min-[701px]:inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-5 py-[13px] text-[14px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
+          >
+            Explore demo
+          </Link>
+
+          <button
+            type="button"
+            id="menu"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex min-[701px]:hidden items-center justify-center rounded-lg p-2 text-nido-ink transition-colors hover:text-nido-blue"
+            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+          >
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-surface-border bg-white px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-lg px-3 py-2.5 text-sm font-medium ${
-                    isActive
-                      ? 'bg-brand-50 text-brand-500 font-semibold'
-                      : 'text-ink-primary hover:bg-surface-bg'
-                  }`
-                }
+        <div
+          id="mobile-navigation"
+          className="min-[701px]:hidden absolute left-0 right-0 top-[76px] max-h-[calc(100vh-76px)] overflow-y-auto border-b border-nido-line bg-white px-[6%] py-6 shadow-[0_15px_20px_rgba(23,38,73,0.08)]"
+        >
+          <nav className="flex flex-col gap-5 text-[15px] font-semibold text-nido-ink" aria-label="Mobile Navigation">
+            {ANCHOR_LINKS.map((item) => (
+              <Link
+                key={item.hash}
+                to={`/${item.hash}`}
+                onClick={(e) => handleAnchorClick(e, item.hash)}
+                className="py-1 transition-colors hover:text-nido-blue"
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
           </nav>
-          <div className="mt-4 flex flex-col gap-2 border-t border-surface-border pt-4">
+
+          <div className="mt-6 flex flex-col gap-3 border-t border-nido-line pt-5">
+            <Link
+              to="/#workflow"
+              onClick={(e) => handleAnchorClick(e, '#workflow')}
+              className="inline-flex items-center justify-center rounded-[9px] border border-nido-blue bg-nido-blue px-5 py-3.5 text-[14px] font-semibold text-white transition hover:bg-brand-600"
+            >
+              Explore demo
+            </Link>
             <a
               href={CLIENT_LOGIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-surface-border px-4 py-2.5 text-sm font-semibold text-navy-900"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center justify-center rounded-[9px] border border-nido-line bg-white px-5 py-3 text-[14px] font-semibold text-nido-ink transition hover:border-nido-blue hover:text-nido-blue"
             >
               Login
-              <ArrowUpRight className="h-4 w-4" />
             </a>
-            <Link
-              to="/request-demo"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              Request a Demo
-            </Link>
           </div>
         </div>
       )}
     </header>
   );
 };
-

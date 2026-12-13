@@ -22,42 +22,42 @@ export const ContactPage: React.FC = () => {
         description="Get in touch with NIDO Technologies for platform inquiries, partnerships, or demonstration requests."
       />
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section className="bg-nido-soft py-16 sm:py-20">
+        <div className="nido-container grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-500">Contact</p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
-              Connect with NIDO Technologies
+            <p className="nido-eyebrow text-nido-blue">Contact</p>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-1.2px] text-nido-ink sm:text-4xl">
+              Connect with <span className="nido-serif-accent">NIDO Technologies</span>
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mt-4 text-sm leading-[1.8] text-nido-muted sm:text-base">
               Have questions about the NIDO Procurement Management Platform or onboarding? Reach
               out using the details below.
             </p>
 
             <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-3 rounded-xl border border-surface-border bg-white p-4">
-                <Globe className="mt-0.5 h-5 w-5 text-brand-500" />
+              <div className="flex items-start gap-3 rounded-xl border border-nido-line bg-white p-4">
+                <Globe className="mt-0.5 h-5 w-5 text-nido-blue" />
                 <div>
-                  <p className="text-xs font-semibold text-navy-900">Corporate Website</p>
-                  <p className="text-sm text-ink-secondary">https://nidotechnologies.in</p>
+                  <p className="text-xs font-semibold text-nido-ink">Corporate Website</p>
+                  <p className="text-sm text-nido-muted">https://nidotechnologies.in</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-surface-border bg-white p-4">
-                <Mail className="mt-0.5 h-5 w-5 text-brand-500" />
+              <div className="flex items-start gap-3 rounded-xl border border-nido-line bg-white p-4">
+                <Mail className="mt-0.5 h-5 w-5 text-nido-blue" />
                 <div>
-                  <p className="text-xs font-semibold text-navy-900">
+                  <p className="text-xs font-semibold text-nido-ink">
                     Business Inquiries (Editable Placeholder)
                   </p>
-                  <p className="text-sm text-ink-secondary">contact@nidotechnologies.in</p>
+                  <p className="text-sm text-nido-muted">contact@nidotechnologies.in</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-surface-border bg-white p-4">
-                <MapPin className="mt-0.5 h-5 w-5 text-brand-500" />
+              <div className="flex items-start gap-3 rounded-xl border border-nido-line bg-white p-4">
+                <MapPin className="mt-0.5 h-5 w-5 text-nido-blue" />
                 <div>
-                  <p className="text-xs font-semibold text-navy-900">
+                  <p className="text-xs font-semibold text-nido-ink">
                     Office Address (Editable Placeholder)
                   </p>
-                  <p className="text-sm text-ink-secondary">
+                  <p className="text-sm text-nido-muted">
                     [Insert Registered Office Address Before Publishing]
                   </p>
                 </div>
@@ -68,7 +68,7 @@ export const ContactPage: React.FC = () => {
               href={CLIENT_LOGIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-nido-blue hover:text-nido-ink"
             >
               Existing Client? Go to Login
               <ArrowUpRight className="h-4 w-4" />
@@ -76,14 +76,14 @@ export const ContactPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-surface-border bg-white p-6 shadow-card sm:p-8">
+            <div className="rounded-[18px] border border-nido-line bg-white p-6 shadow-card sm:p-8">
               {sent ? (
                 <div className="py-8 text-center" role="status">
                   <CheckCircle2 className="mx-auto h-10 w-10 text-success-600" />
-                  <h2 className="mt-3 font-display text-xl font-bold text-navy-900">
+                  <h2 className="mt-3 font-display text-xl font-bold text-nido-ink">
                     Message Recorded
                   </h2>
-                  <p className="mt-2 text-sm text-ink-secondary">
+                  <p className="mt-2 text-sm text-nido-muted">
                     Thank you, {name}. Your message has been captured in this frontend preview.
                   </p>
                   <button
@@ -94,16 +94,16 @@ export const ContactPage: React.FC = () => {
                       setMessage('');
                       setSent(false);
                     }}
-                    className="mt-5 rounded-xl border border-surface-border px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-surface-bg"
+                    className="mt-5 rounded-[9px] border border-nido-line px-4 py-2 text-sm font-semibold text-nido-ink hover:border-nido-blue hover:text-nido-blue"
                   >
                     Send Another Message
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <h2 className="font-display text-lg font-bold text-navy-900">Send a Message</h2>
+                  <h2 className="font-display text-lg font-bold text-nido-ink">Send a Message</h2>
                   <div>
-                    <label htmlFor="contactName" className="block text-xs font-semibold text-navy-900">
+                    <label htmlFor="contactName" className="block text-xs font-semibold text-nido-ink">
                       Your Name *
                     </label>
                     <input
@@ -112,11 +112,11 @@ export const ContactPage: React.FC = () => {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-surface-border px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+                      className="mt-1.5 w-full rounded-[7px] border border-[#d3dced] bg-[#fbfcff] px-3.5 py-2.5 text-sm text-nido-ink outline-none focus:border-nido-blue"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contactEmail" className="block text-xs font-semibold text-navy-900">
+                    <label htmlFor="contactEmail" className="block text-xs font-semibold text-nido-ink">
                       Email Address *
                     </label>
                     <input
@@ -125,13 +125,13 @@ export const ContactPage: React.FC = () => {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-surface-border px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+                      className="mt-1.5 w-full rounded-[7px] border border-[#d3dced] bg-[#fbfcff] px-3.5 py-2.5 text-sm text-nido-ink outline-none focus:border-nido-blue"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contactMessage"
-                      className="block text-xs font-semibold text-navy-900"
+                      className="block text-xs font-semibold text-nido-ink"
                     >
                       Message *
                     </label>
@@ -141,12 +141,12 @@ export const ContactPage: React.FC = () => {
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-surface-border px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+                      className="mt-1.5 w-full rounded-[7px] border border-[#d3dced] bg-[#fbfcff] px-3.5 py-2.5 text-sm text-nido-ink outline-none focus:border-nido-blue"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-600"
+                    className="w-full rounded-[9px] bg-nido-blue px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-cta"
                   >
                     Send Message
                   </button>
