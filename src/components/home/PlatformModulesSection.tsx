@@ -1,5 +1,20 @@
 import React, { useState } from 'react';
-import { BarChart3, Layers, Package, ShoppingBag } from 'lucide-react';
+import {
+  BarChart3,
+  Building2,
+  Check,
+  ClipboardCheck,
+  Clock,
+  FileCheck2,
+  Layers,
+  Package,
+  Receipt,
+  ShieldCheck,
+  ShoppingBag,
+  ShoppingCart,
+  Store,
+} from 'lucide-react';
+import { scrollToAnchor } from '../../utils/anchorNavigation';
 
 type ModuleKey = 'catalog' | 'orders' | 'operations' | 'insights';
 
@@ -63,6 +78,119 @@ const MODULES: ModuleItem[] = [
     detailCopy:
       'Define access around internal teams, clients and vendors. Plan analyst assignment by department and client, with reporting across the relevant modules.',
     detailTags: 'Roles & permissions / Assignment / Reports',
+  },
+];
+
+interface CapabilityCardItem {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  bullets: readonly string[];
+}
+
+const CAPABILITIES: readonly CapabilityCardItem[] = [
+  {
+    icon: Layers,
+    title: 'Master Catalogue Control',
+    bullets: ['Standardized SKU registry', 'Category & unit management', 'Centralized GST/tax rates'],
+  },
+  {
+    icon: Store,
+    title: 'Multi-Vendor Sourcing',
+    bullets: [
+      'Multiple vendor offers per SKU',
+      'Lead-time & MOQ visibility',
+      'Stock availability checks',
+    ],
+  },
+  {
+    icon: ShoppingCart,
+    title: 'Guided Shopping & Cart',
+    bullets: [
+      'Category & keyword search',
+      'In-cart quantity adjustments',
+      'One-click vendor switching',
+    ],
+  },
+  {
+    icon: Building2,
+    title: 'Client Organization Mapping',
+    bullets: [
+      'Multi-client order tagging',
+      'Client-specific delivery context',
+      'Consolidated order history',
+    ],
+  },
+  {
+    icon: Clock,
+    title: 'Order Request Lifecycle',
+    bullets: [
+      'Structured order numbering',
+      'Pending Approval status tracking',
+      'Itemized subtotal & tax view',
+    ],
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Role-Based Approvals',
+    bullets: [
+      'Dedicated approval queue',
+      'Approve or reject with reason',
+      'Clear requester/approver separation',
+    ],
+  },
+  {
+    icon: FileCheck2,
+    title: 'Automated Purchase Orders',
+    bullets: [
+      'PO creation upon approval',
+      'Vendor-aligned PO line items',
+      'Printable PO document view',
+    ],
+  },
+  {
+    icon: Package,
+    title: 'Inventory & Stock States',
+    bullets: [
+      'Physical, reserved & available counts',
+      'Received & delivered tracking',
+      'Rejected & damaged logs',
+    ],
+  },
+  {
+    icon: Receipt,
+    title: 'Vendor Bills & Payables',
+    bullets: [
+      'Bill tracking against POs',
+      'Payment status visibility',
+      'Outstanding payable balances',
+    ],
+  },
+  {
+    icon: Receipt,
+    title: 'Client Invoices & Adjustments',
+    bullets: [
+      'Invoice generation tracking',
+      'Debit & credit note records',
+      'Payment & balance reconciliation',
+    ],
+  },
+  {
+    icon: BarChart3,
+    title: 'Spend & Operational Reporting',
+    bullets: [
+      'Spend by category charts',
+      'Vendor distribution insights',
+      'Interactive status & vendor filters',
+    ],
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Governance & Audit Readiness',
+    bullets: [
+      'Traceable document references',
+      'Consistent financial math',
+      'Controlled access architecture',
+    ],
   },
 ];
 
@@ -155,6 +283,75 @@ export const PlatformModulesSection: React.FC = () => {
             <span className="mt-3.5 inline-block rounded-full border border-[#DDD7FA] bg-white px-3.5 py-1 text-[11px] font-semibold text-[#5B21B6] shadow-sm">
               {activeModule.detailTags}
             </span>
+          </div>
+        </div>
+
+        {/* Platform Capabilities: Operational clarity */}
+        <div
+          id="capabilities"
+          className="mt-16 min-[701px]:mt-20 scroll-mt-[110px] border-t border-[#E6E2F6] pt-14 min-[701px]:pt-16"
+        >
+          <div className="mb-8 min-[701px]:mb-10 flex flex-col min-[701px]:flex-row min-[701px]:items-end justify-between gap-5 min-[701px]:gap-11">
+            <div>
+              <p className="nido-eyebrow text-[#6D28D9] mb-3">PLATFORM CAPABILITIES</p>
+              <h3 className="font-display text-[30px] min-[701px]:text-[34px] min-[1001px]:text-[40px] font-bold leading-[1.18] tracking-[-1.2px] text-nido-ink">
+                Operational clarity.
+                <br />
+                <span className="nido-serif-accent bg-gradient-to-r from-[#6D28D9] via-[#2B3FE8] to-[#0284C7] bg-clip-text text-transparent">
+                  From catalog to reconciliation.
+                </span>
+              </h3>
+            </div>
+            <p className="max-w-full min-[701px]:max-w-[380px] text-[14px] min-[701px]:text-[15px] leading-[1.8] text-nido-muted">
+              Comprehensive procurement features designed to reduce manual coordination and keep
+              purchasing, inventory, and finance synchronized.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 min-[701px]:grid-cols-2 min-[1001px]:grid-cols-3 gap-4 min-[701px]:gap-5">
+            {CAPABILITIES.map((cap) => {
+              const Icon = cap.icon;
+              return (
+                <article
+                  key={cap.title}
+                  className="rounded-2xl border border-[#E3DFF5] bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C7BDF5] hover:shadow-card"
+                >
+                  <span
+                    className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#F2EEFF] to-[#E8EEFF] text-[#5B21B6]"
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h4 className="mb-3 font-display text-[16px] font-bold text-nido-ink">
+                    {cap.title}
+                  </h4>
+                  <ul className="space-y-2 text-[13px] leading-[1.6] text-nido-muted">
+                    {cap.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2">
+                        <Check
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6D28D9]"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 flex flex-col min-[701px]:flex-row items-start min-[701px]:items-center justify-between gap-4 rounded-2xl border border-[#DDD7FA] bg-gradient-to-r from-[#FAF9FF] via-[#F2EEFF] to-[#EEF1FF] px-6 py-5 shadow-sm">
+            <p className="text-[14px] min-[701px]:text-[15px] font-medium text-nido-ink">
+              See how these capabilities fit your purchasing process.
+            </p>
+            <button
+              type="button"
+              onClick={() => scrollToAnchor('#contact-demo')}
+              className="inline-flex shrink-0 items-center justify-center rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-5 py-3 text-[13px] font-semibold text-white shadow-cta transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
+            >
+              Request a platform demo
+            </button>
           </div>
         </div>
       </div>

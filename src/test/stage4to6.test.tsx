@@ -241,6 +241,10 @@ describe('Stage 6 Final HomePage Order, Anchor Targets & Secondary Routes', () =
     expect(screen.getByRole('heading', { name: /Everything your business runs on\./i })).toBeInTheDocument();
     expect(screen.getByText('A SINGLE WORKSPACE FOR')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Many moving parts\./i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Operational clarity\./i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Master Catalogue Control' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Governance & Audit Readiness' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Request a platform demo' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Know where it goes\./i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Give every purchase/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /See the work\./i })).toBeInTheDocument();
