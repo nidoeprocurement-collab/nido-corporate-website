@@ -278,7 +278,7 @@ export const SpendIntelligenceSection: React.FC = () => {
 
         {/* KPI Cards */}
         <div className="mb-[22px] grid grid-cols-2 min-[1001px]:grid-cols-4 gap-2.5 min-[701px]:gap-3.5">
-          <article className="rounded-xl border border-nido-line bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px]">
+          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#5B21B6]/50 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#61708b]">
               Recorded purchase spend
             </span>
@@ -290,7 +290,7 @@ export const SpendIntelligenceSection: React.FC = () => {
             </small>
           </article>
 
-          <article className="rounded-xl border border-nido-line bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px]">
+          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#2B3FE8]/50 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#61708b]">
               {kpis.isOverBudget ? 'Over budget' : 'Budget remaining'}
             </span>
@@ -306,7 +306,7 @@ export const SpendIntelligenceSection: React.FC = () => {
             </small>
           </article>
 
-          <article className="rounded-xl border border-nido-line bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px]">
+          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#0EA5E9]/50 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#61708b]">
               Purchase orders
             </span>

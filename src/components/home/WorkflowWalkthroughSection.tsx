@@ -73,7 +73,7 @@ export const WorkflowWalkthroughSection: React.FC = () => {
           </button>
         </div>
 
-        <div className="rounded-panel border border-white/15 bg-white px-[17px] py-5 min-[701px]:p-5 min-[1001px]:p-7 text-nido-ink shadow-[0_28px_64px_rgba(5,8,25,0.48)]">
+        <div className="rounded-panel border border-white/20 bg-white px-[17px] py-5 min-[701px]:p-5 min-[1001px]:p-7 text-nido-ink shadow-[0_32px_70px_rgba(5,8,25,0.52),0_0_60px_rgba(124,58,237,0.22)]">
           <div className="flex items-center justify-between border-b border-nido-line pb-5 text-[12px] min-[701px]:text-[13px] font-semibold text-nido-ink">
             <span>Order walkthrough</span>
             <span className="rounded-[5px] bg-nido-tint-blue px-2 py-1 text-[9px] min-[701px]:text-[10px] font-semibold text-nido-blue">

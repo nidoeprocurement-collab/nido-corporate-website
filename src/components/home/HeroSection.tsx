@@ -7,7 +7,16 @@ const CHART_HEIGHTS = ['36%', '52%', '44%', '70%', '60%', '86%', '76%', '100%'];
 export const HeroSection: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F9F7FF] to-[#F3F0FF]">
-      <div className="nido-container grid min-h-[610px] min-[1001px]:min-h-[690px] grid-cols-1 min-[701px]:grid-cols-[1.05fr_1fr] items-center gap-[45px] min-[701px]:gap-5 min-[1001px]:gap-7 py-10 min-[701px]:py-16">
+      {/* Ambient royal light halos */}
+      <div
+        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#7C3AED]/[0.07] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-1/3 right-0 h-[420px] w-[420px] rounded-full bg-[#0EA5E9]/[0.07] blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="nido-container relative grid min-h-[610px] min-[1001px]:min-h-[690px] grid-cols-1 min-[701px]:grid-cols-[1.05fr_1fr] items-center gap-[45px] min-[701px]:gap-5 min-[1001px]:gap-7 py-10 min-[701px]:py-16">
         {/* Left copy column */}
         <div>
           <p className="nido-eyebrow text-nido-ink flex items-center gap-2">
@@ -83,9 +92,18 @@ export const HeroSection: React.FC = () => {
 
         {/* Right workspace illustration */}
         <div
-          className="relative isolate flex h-[415px] min-[701px]:h-[450px] min-[1001px]:h-[510px] items-center justify-center rounded-hero bg-gradient-to-br from-[#0B102B] via-[#1B1C5C] to-[#3E1778] shadow-[0_28px_60px_rgba(13,21,48,0.22)] mx-1 min-[701px]:mx-0"
+          className="relative isolate flex h-[415px] min-[701px]:h-[450px] min-[1001px]:h-[510px] items-center justify-center rounded-hero bg-gradient-to-br from-[#0B102B] via-[#1B1C5C] to-[#3E1778] ring-1 ring-white/15 shadow-[0_32px_70px_rgba(13,21,48,0.28)] mx-1 min-[701px]:mx-0"
           aria-label="NIDO Workspace preview illustration"
         >
+          {/* Inner royal spotlight */}
+          <div
+            className="pointer-events-none absolute inset-0 rounded-hero"
+            style={{
+              backgroundImage:
+                'radial-gradient(circle at 80% 20%, rgba(14,165,233,0.24), transparent 48%), radial-gradient(circle at 18% 82%, rgba(168,85,247,0.32), transparent 52%)',
+            }}
+            aria-hidden="true"
+          />
           {/* Grid pattern */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden rounded-hero"
@@ -217,8 +235,10 @@ export const HeroSection: React.FC = () => {
                     <span
                       key={height + index}
                       style={{ height }}
-                      className={`flex-1 rounded-t-[3px] ${
-                        (index + 1) % 3 === 0 ? 'bg-nido-blue' : 'bg-[#c1cffd]'
+                      className={`flex-1 rounded-t-[4px] ${
+                        (index + 1) % 3 === 0
+                          ? 'bg-gradient-to-t from-[#5B21B6] to-[#2B3FE8]'
+                          : 'bg-gradient-to-t from-[#C7D2FE] to-[#DDD6FE]'
                       }`}
                     />
                   ))}

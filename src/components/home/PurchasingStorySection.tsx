@@ -51,11 +51,14 @@ export const PurchasingStorySection: React.FC = () => {
           </p>
         </div>
 
-        <div className="divide-y divide-nido-line/70">
+        <div className="space-y-4">
           {STORY_STEPS.map((step) => {
             const Icon = step.icon;
             return (
-              <article key={step.number} className="flex gap-4 min-[701px]:gap-5 py-4 first:pt-0 last:pb-0">
+              <article
+                key={step.number}
+                className="flex gap-4 min-[701px]:gap-5 rounded-2xl border border-[#EAE6F8] bg-[#FAF9FF]/75 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D5CCF6] hover:bg-white hover:shadow-card"
+              >
                 <div className="flex shrink-0 flex-col items-center gap-1.5 pt-0.5">
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#5B21B6] to-nido-blue text-white shadow-sm">
                     <Icon className="h-5 w-5" aria-hidden="true" />

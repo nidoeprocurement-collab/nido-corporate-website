@@ -204,7 +204,7 @@ export const PeopleVisibilitySection: React.FC = () => {
               return (
                 <div
                   key={item.title}
-                  className="flex items-center gap-[15px] rounded-[12px] border border-white/80 bg-white/95 p-[15px] min-[701px]:p-5 shadow-sm"
+                  className="flex items-center gap-[15px] rounded-[12px] border border-white/90 bg-white/95 p-[15px] min-[701px]:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <span
                     className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[10px] bg-gradient-to-br from-[#F2EEFF] to-[#E8EEFF] text-[#5B21B6]"

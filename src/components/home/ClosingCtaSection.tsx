@@ -6,7 +6,15 @@ import { scrollToAnchor } from '../../utils/anchorNavigation';
 export const ClosingCtaSection: React.FC = () => {
   return (
     <div className="bg-[#FAF9FF] pt-4 pb-[30px] min-[701px]:pb-[50px]">
-      <section className="relative mx-[4%] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0A0F29] via-[#22227A] to-[#5B21B6] px-5 py-[55px] min-[701px]:px-6 min-[701px]:py-[70px] text-center text-white shadow-[0_28px_64px_rgba(10,15,41,0.32)]">
+      <section className="relative mx-[4%] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0A0F29] via-[#22227A] to-[#5B21B6] px-5 py-[55px] min-[701px]:px-6 min-[701px]:py-[70px] text-center text-white ring-1 ring-white/15 shadow-[0_28px_64px_rgba(10,15,41,0.32)]">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 85% 18%, rgba(234,210,139,0.2), transparent 45%), radial-gradient(circle at 15% 85%, rgba(14,165,233,0.18), transparent 45%)',
+          }}
+          aria-hidden="true"
+        />
         <div
           className="pointer-events-none absolute -left-[85px] min-[701px]:-left-[80px] min-[1001px]:-left-[40px] top-[55px] min-[1001px]:top-[20px] rotate-[20deg] text-[170px] min-[701px]:text-[230px] min-[1001px]:text-[300px] leading-none text-white/10"
           aria-hidden="true"

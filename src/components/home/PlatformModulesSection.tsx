@@ -137,7 +137,7 @@ export const PlatformModulesSection: React.FC = () => {
 
         {/* Live detail panel */}
         <div
-          className="mt-6 grid grid-cols-1 min-[701px]:grid-cols-2 gap-4 min-[701px]:gap-x-[50px] min-[701px]:gap-y-4 rounded-[16px] border border-[#E3DFF5] bg-[#FAF9FF] p-6 min-[701px]:p-8"
+          className="mt-6 grid grid-cols-1 min-[701px]:grid-cols-2 gap-4 min-[701px]:gap-x-[50px] min-[701px]:gap-y-4 rounded-[18px] border border-[#E3DFF5] bg-gradient-to-br from-[#FAF9FF] to-[#F3F0FF] p-6 min-[701px]:p-8 shadow-sm"
           aria-live="polite"
         >
           <div>
@@ -152,7 +152,7 @@ export const PlatformModulesSection: React.FC = () => {
             <p className="text-[14px] leading-[1.8] text-nido-muted">
               {activeModule.detailCopy}
             </p>
-            <span className="mt-3 block text-[11px] font-semibold text-[#5B21B6]">
+            <span className="mt-3.5 inline-block rounded-full border border-[#DDD7FA] bg-white px-3.5 py-1 text-[11px] font-semibold text-[#5B21B6] shadow-sm">
               {activeModule.detailTags}
             </span>
           </div>

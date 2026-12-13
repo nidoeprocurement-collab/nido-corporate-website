@@ -139,7 +139,7 @@ export const DemoEnquirySection: React.FC = () => {
       <div className="nido-container">
         <div
           id="contact-demo"
-          className="scroll-mt-[110px] grid grid-cols-1 min-[701px]:grid-cols-[1fr_1.15fr] gap-[25px] min-[701px]:gap-[30px] min-[1001px]:gap-[65px] rounded-[20px] border border-[#DDD7FA] bg-white px-5 py-6 min-[701px]:p-[30px] min-[1001px]:p-[45px] shadow-elevated"
+          className="scroll-mt-[110px] grid grid-cols-1 min-[701px]:grid-cols-[1fr_1.15fr] gap-[25px] min-[701px]:gap-[30px] min-[1001px]:gap-[65px] rounded-[20px] border border-[#DDD7FA] border-t-4 border-t-[#5B21B6] bg-white px-5 py-6 min-[701px]:p-[30px] min-[1001px]:p-[45px] shadow-elevated"
         >
           <div>
             <p className="nido-eyebrow text-[#6D28D9] mb-4">LET’S TALK ABOUT YOUR WORKSPACE</p>

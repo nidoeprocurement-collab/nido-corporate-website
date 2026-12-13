@@ -36,16 +36,16 @@ export const FaqSection: React.FC = () => {
           </h2>
         </div>
 
-        <div>
+        <div className="space-y-3">
           {FAQ_ITEMS.map((item) => (
             <details
               key={item.question}
-              className="group border-b border-[#E4E0F5] py-[22px] first:pt-0"
+              className="group rounded-2xl border border-[#E6E2F6] bg-white px-6 py-5 shadow-sm transition-all duration-200 hover:border-[#D0C7F7] open:border-[#B9ACEF] open:shadow-card"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[15px] font-semibold text-nido-ink [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <span
-                  className="shrink-0 text-[20px] font-normal leading-none text-[#6D28D9]"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#F2EEFF] text-[18px] font-normal leading-none text-[#6D28D9]"
                   aria-hidden="true"
                 >
                   <span className="group-open:hidden">+</span>
