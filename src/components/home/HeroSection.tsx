@@ -38,7 +38,7 @@ export const HeroSection: React.FC = () => {
                 e.preventDefault();
                 scrollToAnchor('#workflow');
               }}
-              className="inline-flex items-center justify-center gap-5 min-[701px]:gap-7 rounded-[9px] border border-nido-blue bg-nido-blue px-5 min-[701px]:px-[25px] py-4 min-[701px]:py-[18px] text-[13px] min-[701px]:text-[15px] font-semibold text-white transition duration-200 hover:-translate-y-[3px] hover:shadow-cta"
+              className="inline-flex items-center justify-center gap-5 min-[701px]:gap-7 rounded-[9px] bg-gradient-to-r from-[#5B21B6] via-nido-blue to-[#1D4ED8] px-5 min-[701px]:px-[25px] py-4 min-[701px]:py-[18px] text-[13px] min-[701px]:text-[15px] font-semibold text-white shadow-cta transition duration-200 hover:-translate-y-[3px] hover:brightness-110"
             >
               <span>Step inside Nido</span>
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -80,7 +80,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Right workspace illustration */}
         <div
-          className="relative isolate flex h-[415px] min-[701px]:h-[450px] min-[1001px]:h-[510px] items-center justify-center rounded-hero bg-nido-tint-blue mx-1 min-[701px]:mx-0"
+          className="relative isolate flex h-[415px] min-[701px]:h-[450px] min-[1001px]:h-[510px] items-center justify-center rounded-hero bg-gradient-to-br from-[#F2EEFF] via-nido-tint-blue to-[#E6F4FF] mx-1 min-[701px]:mx-0"
           aria-label="NIDO Workspace preview illustration"
         >
           {/* Grid pattern */}

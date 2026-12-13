@@ -315,7 +315,7 @@ export const SpendIntelligenceSection: React.FC = () => {
             </small>
           </article>
 
-          <article className="rounded-xl border border-nido-ink bg-nido-ink px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] text-nido-lime">
+          <article className="rounded-xl border border-nido-ink bg-gradient-to-br from-nido-ink to-[#1B2258] px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] text-nido-lime shadow-card">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#c1cce2]">
               Quote comparison opportunity
             </span>
