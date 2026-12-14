@@ -141,6 +141,10 @@ describe('Stage 4.2 Interactive Workflow Walkthrough', () => {
     fireEvent.click(resetBtn);
     expect(screen.getByText('Not placed')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Place client order' })).toBeEnabled();
+
+    // Downstream suspense teaser is present
+    expect(screen.getByText('Downstream NIDO Engine')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Book a live walkthrough/i })).toBeInTheDocument();
   });
 });
 
