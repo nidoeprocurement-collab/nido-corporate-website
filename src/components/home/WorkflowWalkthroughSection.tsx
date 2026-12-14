@@ -9,12 +9,13 @@ import {
   Receipt,
   ShieldCheck,
   Sparkles,
+  Store,
   Truck,
-  Users,
 } from 'lucide-react';
 import { scrollToAnchor } from '../../utils/anchorNavigation';
 
 type WalkthroughState = 0 | 1 | 2;
+type VendorId = 'apex' | 'metro' | 'crestline';
 
 const STATUS_LABELS: Record<WalkthroughState, string> = {
   0: 'Not placed',
@@ -23,98 +24,88 @@ const STATUS_LABELS: Record<WalkthroughState, string> = {
 };
 
 const PO_REF_LABELS: Record<WalkthroughState, string> = {
-  0: 'PO: Awaiting request',
-  1: 'PO: Queued for review',
-  2: 'PO: Linked & active',
+  0: 'PO: Awaiting order',
+  1: 'PO: Preparing for vendor',
+  2: 'PO: Issued to vendor',
 };
 
-const VENDOR_QUOTES = [
-  { name: 'Apex Systems', tag: 'Selected · 3d lead', selected: true },
-  { name: 'Metro Tech', tag: '2d lead · MOQ 2', selected: false },
-  { name: 'Crestline Co.', tag: 'Net-30 · Verified', selected: false },
-] as const;
+const VENDOR_QUOTES: ReadonlyArray<{
+  id: VendorId;
+  name: string;
+  tag: string;
+}> = [
+  { id: 'apex', name: 'Apex Systems', tag: '3d lead · Verified' },
+  { id: 'metro', name: 'Metro Tech', tag: '2d lead · MOQ 2' },
+  { id: 'crestline', name: 'Crestline Co.', tag: 'Net-30 · Authorized' },
+];
 
-const PORTAL_SYNC = [
-  {
-    icon: Building2,
-    portal: 'Client Workspace',
-    actor: 'Nido Alpha Solutions',
-    states: [
-      'Configuring 5 laptops from approved catalogue',
-      'CO-DEMO-001 submitted · Status: Pending',
-      'Order approved · Tracking vendor fulfilment',
-    ],
-  },
-  {
-    icon: Users,
-    portal: 'Procurement Ops',
-    actor: 'Internal Review Desk',
-    states: [
-      'Awaiting incoming client requisition',
-      'CO-DEMO-001 in queue · Ready to issue PO',
-      'Vendor PO confirmed · SLA & GRN armed',
-    ],
-  },
-  {
-    icon: Truck,
-    portal: 'Vendor Portal',
-    actor: 'Apex Systems',
-    states: [
-      'Catalogue offer active · Standby',
-      'Quote locked · Awaiting PO confirmation',
-      'PO received · Dispatch & billing unlocked',
-    ],
-  },
+const PROCESS_STEPS = [
+  { step: '01', label: 'Shop & Vendor Pick', desc: 'Client selects product + vendor', activeAt: 0 },
+  { step: '02', label: 'Client Places Order', desc: 'Submitted from Shop', activeAt: 1 },
+  { step: '03', label: 'Received by NIDO', desc: 'Order logged at NIDO hub', activeAt: 1 },
+  { step: '04', label: 'PO to Selected Vendor', desc: 'NIDO raises PO to vendor', activeAt: 2 },
+  { step: '05', label: 'NIDO GRN Check', desc: 'Received at NIDO & passes GRN', locked: true },
+  { step: '06', label: 'Dispatched to Client', desc: 'Moves from NIDO to client', locked: true },
 ] as const;
 
 const VEILED_MODULES = [
   {
     icon: ClipboardCheck,
-    title: 'Policy & Approval Matrix',
-    metric: 'Tier-2 Threshold · •• Approvers',
-    statuses: ['Idle', 'Rule check…', 'Audit signed'],
+    title: 'NIDO GRN Inspection',
+    metric: 'Qty & Quality Pass Gate at NIDO',
+    statuses: ['Standby', 'Scheduled', 'Awaiting arrival'],
   },
   {
     icon: Package,
-    title: 'Warehouse & GRN Sync',
-    metric: '•• Physical · •• Reserved',
-    statuses: ['Unallocated', 'Hold queued', 'Stock locked'],
+    title: 'NIDO → Client Dispatch',
+    metric: 'Release after GRN Pass',
+    statuses: ['Idle', 'Queued', 'Armed post-GRN'],
   },
   {
     icon: Receipt,
     title: '3-Way Finance Match',
-    metric: 'PO ↔ Bill ↔ Invoice (₹•••,•••)',
-    statuses: ['Standby', 'Drafting', 'Matched'],
+    metric: 'PO ↔ Vendor Bill ↔ Client Invoice',
+    statuses: ['Standby', 'Drafting', 'Linked (₹•••,•••)'],
   },
   {
     icon: FileCheck2,
-    title: 'Compliance & Audit Trail',
-    metric: 'GST · HSN · Role Ledger',
-    statuses: ['Ready', 'Logging…', 'Immutable'],
+    title: 'Audit & Role Ledger',
+    metric: 'GST · HSN · Approval Trail',
+    statuses: ['Ready', 'Logging…', 'Traceable'],
   },
-] as const;
-
-const LIFECYCLE_RAIL = [
-  { step: '01', label: 'Catalogue & Quotes', activeAt: 0 },
-  { step: '02', label: 'Client Request', activeAt: 1 },
-  { step: '03', label: 'Vendor PO', activeAt: 2 },
-  { step: '04', label: 'GRN & Stock', locked: true },
-  { step: '05', label: '3-Way Finance', locked: true },
 ] as const;
 
 export const WorkflowWalkthroughSection: React.FC = () => {
   const [stepState, setStepState] = useState<WalkthroughState>(0);
+  const [selectedVendorId, setSelectedVendorId] = useState<VendorId>('apex');
   const [feedback, setFeedback] = useState<string>(
-    'Ready when you are. Place the sample order to begin.'
+    'Select a vendor in the Shop view and place the client order to begin.'
   );
+
+  const selectedVendor =
+    VENDOR_QUOTES.find((v) => v.id === selectedVendorId) ?? VENDOR_QUOTES[0];
+
+  const handleVendorSelect = (vendorId: VendorId) => {
+    setSelectedVendorId(vendorId);
+    const vendorName = VENDOR_QUOTES.find((v) => v.id === vendorId)?.name ?? 'Apex Systems';
+    if (stepState === 0) {
+      setFeedback(`Selected ${vendorName} for Team laptop refresh. Place client order when ready.`);
+    } else if (stepState === 1) {
+      setFeedback(`Updated selected vendor to ${vendorName}. Confirm vendor PO to raise it.`);
+    }
+  };
 
   const handleAdvance = () => {
     if (stepState === 0) {
       setStepState(1);
-      setFeedback('Client order created. It is now Pending in the dashboard, awaiting a vendor PO.');
+      setFeedback(
+        `Client placed order CO-DEMO-001 with ${selectedVendor.name}. Order is now received by NIDO (Pending).`
+      );
     } else if (stepState === 1) {
       setStepState(2);
-      setFeedback('Vendor PO confirmed. The linked client order is now Processing.');
+      setFeedback(
+        `NIDO raised & confirmed PO to ${selectedVendor.name}. Next in NIDO: goods arrive at NIDO, pass GRN, and move to the client.`
+      );
     }
   };
 
@@ -122,13 +113,14 @@ export const WorkflowWalkthroughSection: React.FC = () => {
     if (stepState !== 2) return;
     setStepState(1);
     setFeedback(
-      'Vendor PO cancelled. The client order is back to Pending for review and reassignment.'
+      'Vendor PO cancelled. The client order returns to NIDO review (Pending) for reassignment.'
     );
   };
 
   const handleReset = () => {
     setStepState(0);
-    setFeedback('Walkthrough reset. Place the sample order to begin.');
+    setSelectedVendorId('apex');
+    setFeedback('Walkthrough reset. Select a vendor in the Shop view and place the order to begin.');
   };
 
   const advanceLabel =
@@ -137,6 +129,42 @@ export const WorkflowWalkthroughSection: React.FC = () => {
       : stepState === 1
       ? 'Confirm vendor PO'
       : 'PO confirmed';
+
+  const portalSyncCards = [
+    {
+      icon: Building2,
+      portal: '1. Client (Shop & Order)',
+      actor: 'Nido Alpha Solutions',
+      stateText:
+        stepState === 0
+          ? `Shop: Selected 5 configured laptops + ${selectedVendor.name}`
+          : stepState === 1
+          ? `Order CO-DEMO-001 placed with ${selectedVendor.name} · Sent to NIDO`
+          : `Order Processing · Tracking PO with ${selectedVendor.name} → awaiting NIDO delivery`,
+    },
+    {
+      icon: ShieldCheck,
+      portal: '2. NIDO Hub (PO, GRN & Dispatch)',
+      actor: 'Central NIDO Platform',
+      stateText:
+        stepState === 0
+          ? 'Waiting for client to submit order from Shop'
+          : stepState === 1
+          ? `Order received by NIDO · Preparing PO for ${selectedVendor.name}`
+          : `PO raised to ${selectedVendor.name} · Next: Receive at NIDO → Pass GRN → Move to client`,
+    },
+    {
+      icon: Truck,
+      portal: '3. Selected Vendor Portal',
+      actor: selectedVendor.name,
+      stateText:
+        stepState === 0
+          ? `Listed on Shop · Offer active for client selection`
+          : stepState === 1
+          ? `Chosen by client on Shop · Standby for NIDO PO`
+          : `PO received from NIDO · Fulfilling & shipping to NIDO hub for GRN`,
+    },
+  ];
 
   return (
     <section
@@ -154,39 +182,50 @@ export const WorkflowWalkthroughSection: React.FC = () => {
       />
 
       <div className="nido-container relative">
-        {/* Top narrative + 5-stage lifecycle rail */}
-        <div className="mb-10 grid grid-cols-1 min-[1001px]:grid-cols-[1fr_1.1fr] items-end gap-8">
-          <div>
-            <p className="nido-eyebrow text-nido-lime mb-4">LESS FOLLOW-UP. MORE FLOW.</p>
-            <h2 className="font-display text-[38px] min-[701px]:text-[42px] min-[1001px]:text-[48px] font-bold leading-[1.14] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-white">
-              See the work.
-              <br />
-              <span className="nido-serif-accent text-nido-lime">Move it forward.</span>
-            </h2>
-            <p className="mt-5 max-w-[460px] text-[15px] min-[701px]:text-[16px] leading-[1.8] text-[#C8CEEC]">
-              Step through a single client requisition and watch how NIDO coordinates teams and
-              vendors in real time—while keeping deeper approvals, stock, and finance engines
-              veiled until your private walkthrough.
-            </p>
-          </div>
+        {/* Top narrative + 6-step clear NIDO process map */}
+        <div className="mb-10 flex flex-col gap-7">
+          <div className="flex flex-col min-[1001px]:flex-row min-[1001px]:items-end justify-between gap-6">
+            <div>
+              <p className="nido-eyebrow text-nido-lime mb-4">LESS FOLLOW-UP. MORE FLOW.</p>
+              <h2 className="font-display text-[38px] min-[701px]:text-[42px] min-[1001px]:text-[48px] font-bold leading-[1.14] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-white">
+                See the work.
+                <br />
+                <span className="nido-serif-accent text-nido-lime">Move it forward.</span>
+              </h2>
+            </div>
 
-          <div className="rounded-2xl border border-white/15 bg-white/[0.05] p-4 min-[701px]:p-5 backdrop-blur-md">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold tracking-[1.2px] text-nido-lime uppercase">
-              <span>NIDO End-to-End Lifecycle</span>
-              <div className="flex items-center gap-4">
-                <span className="text-[#9BA4D0]">INTERACTIVE DEMO · SAMPLE DATA ONLY</span>
+            <div className="max-w-[520px]">
+              <p className="text-[15px] min-[701px]:text-[16px] leading-[1.8] text-[#C8CEEC]">
+                From the Shop page where a client picks a product and vendor, through NIDO raising
+                the PO, receiving goods, passing GRN, and dispatching to the client—see how every
+                step stays connected while deeper controls remain veiled until your live demo.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                <span className="text-[10px] font-semibold tracking-[1px] text-[#9BA4D0]">
+                  INTERACTIVE DEMO · SAMPLE DATA ONLY
+                </span>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="border-b border-nido-lime/60 pb-0.5 text-[11px] font-semibold normal-case tracking-normal text-nido-lime transition-colors hover:border-white hover:text-white"
+                  className="border-b border-nido-lime/60 pb-0.5 text-[12px] font-semibold text-nido-lime transition-colors hover:border-white hover:text-white"
                 >
                   Reset walkthrough
                 </button>
               </div>
             </div>
+          </div>
 
-            <div className="grid grid-cols-2 min-[701px]:grid-cols-5 gap-2">
-              {LIFECYCLE_RAIL.map((item) => {
+          {/* 6-Step Visual Process Map */}
+          <div className="rounded-2xl border border-white/15 bg-white/[0.05] p-4 min-[701px]:p-5 backdrop-blur-md">
+            <div className="mb-3 flex items-center justify-between text-[10px] font-semibold tracking-[1.2px] text-nido-lime uppercase">
+              <span>How NIDO Moves Every Order (Shop → NIDO Hub → Vendor → GRN → Client)</span>
+              <span className="hidden min-[701px]:inline text-[#C8CEEC]">
+                Steps 01–04 Interactive · Steps 05–06 Previewed
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 min-[701px]:grid-cols-3 min-[1001px]:grid-cols-6 gap-2.5">
+              {PROCESS_STEPS.map((item) => {
                 const isLocked = 'locked' in item && item.locked;
                 const isLit = !isLocked && 'activeAt' in item && stepState >= item.activeAt;
                 return (
@@ -194,16 +233,16 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                     key={item.step}
                     className={`rounded-xl border px-3 py-2.5 text-[11px] transition-all ${
                       isLocked
-                        ? 'border-dashed border-white/20 bg-white/[0.02] text-white/50'
+                        ? 'border-dashed border-white/25 bg-white/[0.03] text-white/60'
                         : isLit
-                        ? 'border-nido-lime/50 bg-white/15 text-white shadow-sm'
+                        ? 'border-nido-lime/60 bg-white/15 text-white shadow-sm'
                         : 'border-white/10 bg-white/[0.04] text-white/65'
                     }`}
                   >
                     <div className="flex items-center justify-between text-[10px] font-bold">
                       <span className={isLit ? 'text-nido-lime' : ''}>{item.step}</span>
                       {isLocked ? (
-                        <Lock className="h-3 w-3 text-white/45" aria-hidden="true" />
+                        <Lock className="h-3 w-3 text-nido-lime/70" aria-hidden="true" />
                       ) : (
                         <CheckCircle2
                           className={`h-3 w-3 ${isLit ? 'text-nido-lime' : 'text-white/25'}`}
@@ -211,7 +250,8 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                         />
                       )}
                     </div>
-                    <p className="mt-1 font-semibold leading-tight">{item.label}</p>
+                    <p className="mt-1 font-semibold leading-snug text-white">{item.label}</p>
+                    <p className="mt-0.5 text-[10px] leading-snug text-[#B8C0E6]">{item.desc}</p>
                   </div>
                 );
               })}
@@ -220,8 +260,8 @@ export const WorkflowWalkthroughSection: React.FC = () => {
         </div>
 
         {/* 2-Column Interactive NIDO Command Model */}
-        <div className="grid grid-cols-1 min-[1001px]:grid-cols-[1.02fr_0.98fr] items-stretch gap-6 min-[1001px]:gap-8">
-          {/* Left: Interactive Order & Vendor Control Card */}
+        <div className="grid grid-cols-1 min-[1001px]:grid-cols-[1.04fr_0.96fr] items-stretch gap-6 min-[1001px]:gap-8">
+          {/* Left: Shop Selection + Order & PO Control Card */}
           <div className="flex flex-col justify-between rounded-panel border border-white/20 bg-white px-5 py-6 min-[701px]:p-7 text-nido-ink shadow-[0_32px_70px_rgba(5,8,25,0.52),0_0_60px_rgba(124,58,237,0.22)]">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-nido-line pb-4 text-[12px] min-[701px]:text-[13px] font-semibold text-nido-ink">
@@ -260,7 +300,7 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                       SAMPLE ORDER · CO-DEMO-001
                     </small>
                     <span className="rounded-full bg-[#F5F3FC] px-2.5 py-0.5 text-[10px] font-semibold text-[#5B21B6]">
-                      IT Dept · 18% GST
+                      Shop Item · {selectedVendor.name}
                     </span>
                   </div>
                   <h3 className="my-1 font-display text-[18px] min-[701px]:text-[20px] font-bold text-nido-ink">
@@ -272,29 +312,41 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Multi-Vendor Comparison Snapshot (redacted pricing for suspense) */}
+              {/* Interactive Shop Vendor Selection */}
               <div className="mb-4 rounded-xl border border-[#E6E2F6] bg-[#FAF9FF] p-3.5">
                 <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[1px] text-nido-muted">
-                  <span>Multi-Vendor Quote Snapshot</span>
-                  <span className="text-[#6D28D9]">Pricing masked in preview</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#5B21B6]">
+                    <Store className="h-3.5 w-3.5" aria-hidden="true" />
+                    Shop Page: Choose Vendor for Product
+                  </span>
+                  <span>Pricing masked</span>
                 </div>
                 <div className="grid grid-cols-1 min-[701px]:grid-cols-3 gap-2">
-                  {VENDOR_QUOTES.map((q) => (
-                    <div
-                      key={q.name}
-                      className={`rounded-lg border px-2.5 py-2 text-[11px] ${
-                        q.selected
-                          ? 'border-[#C7BDF5] bg-white shadow-sm'
-                          : 'border-transparent bg-white/60 text-nido-muted'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between font-semibold text-nido-ink">
-                        <span className="truncate">{q.name}</span>
-                        <span className="text-[10px] text-[#5B21B6]">₹••,•••</span>
-                      </div>
-                      <p className="mt-0.5 text-[10px] text-nido-muted">{q.tag}</p>
-                    </div>
-                  ))}
+                  {VENDOR_QUOTES.map((q) => {
+                    const isSelected = q.id === selectedVendorId;
+                    return (
+                      <button
+                        key={q.id}
+                        type="button"
+                        disabled={stepState === 2}
+                        aria-pressed={isSelected}
+                        onClick={() => handleVendorSelect(q.id)}
+                        className={`rounded-lg border px-2.5 py-2 text-left text-[11px] transition-all disabled:cursor-not-allowed ${
+                          isSelected
+                            ? 'border-[#6D28D9] bg-white shadow-sm ring-1 ring-[#6D28D9]/25'
+                            : 'border-[#E6E2F6] bg-white/60 text-nido-muted hover:border-[#B9ACEF] hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between font-semibold text-nido-ink">
+                          <span className="truncate">{q.name}</span>
+                          <span className="text-[10px] text-[#5B21B6]">₹••,•••</span>
+                        </div>
+                        <p className="mt-0.5 text-[10px] text-nido-muted">
+                          {isSelected ? 'Selected vendor' : q.tag}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -323,9 +375,9 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                     1
                   </i>
                   <span>
-                    Client places an order
+                    Client selects {selectedVendor.name} &amp; places order
                     <small className="mt-0.5 block text-[11px] font-normal leading-[1.6]">
-                      Order appears in the dashboard as Pending.
+                      Order is received by NIDO as Pending.
                     </small>
                   </span>
                 </div>
@@ -345,9 +397,9 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                     2
                   </i>
                   <span>
-                    Vendor PO is confirmed
+                    NIDO raises PO to {selectedVendor.name}
                     <small className="mt-0.5 block text-[11px] font-normal leading-[1.6]">
-                      Linked order moves to Processing.
+                      Linked order moves to Processing; vendor delivers to NIDO for GRN.
                     </small>
                   </span>
                 </div>
@@ -367,9 +419,9 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                     3
                   </i>
                   <span>
-                    Keep the dashboard aligned
+                    GRN check at NIDO → Dispatched to client
                     <small className="mt-0.5 block text-[11px] font-normal leading-[1.6]">
-                      Cancelled PO returns this sample order to Pending.
+                      Passed GRN releases shipment to client; cancelled PO returns order to Pending.
                     </small>
                   </span>
                 </div>
@@ -408,20 +460,20 @@ export const WorkflowWalkthroughSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Live Multi-Stakeholder Sync + Veiled Downstream NIDO Engine */}
+          {/* Right: Live 3-Party NIDO Flow + Veiled GRN & Finance Engine */}
           <div className="flex flex-col justify-between gap-5 rounded-panel border border-white/15 bg-white/[0.06] p-5 min-[701px]:p-6 backdrop-blur-md">
             <div>
               <div className="mb-4 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-[1.4px] text-nido-lime">
-                  Live Multi-Portal Ripple
+                  Live NIDO Coordination Flow
                 </span>
                 <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium text-[#D8DDF7]">
-                  Updates with every click
+                  Client ↔ NIDO ↔ Vendor
                 </span>
               </div>
 
               <div className="space-y-3">
-                {PORTAL_SYNC.map((item) => {
+                {portalSyncCards.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
@@ -441,8 +493,8 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                           </h4>
                           <span className="text-[10px] text-[#A8B2DC]">{item.actor}</span>
                         </div>
-                        <p className="mt-1 text-[12px] text-[#E2E6F8]">
-                          {item.states[stepState]}
+                        <p className="mt-1 text-[12px] leading-[1.6] text-[#E2E6F8]">
+                          {item.stateText}
                         </p>
                       </div>
                     </div>
@@ -459,7 +511,7 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                   Downstream NIDO Engine
                 </span>
                 <span className="text-[10px] text-[#A8B2DC]">
-                  Automated in production workspace
+                  GRN · Dispatch · Finance
                 </span>
               </div>
 
@@ -494,7 +546,7 @@ export const WorkflowWalkthroughSection: React.FC = () => {
                 <div className="absolute inset-0 flex flex-col items-center justify-center rounded-lg bg-[#0A0F29]/55 px-4 text-center backdrop-blur-[2px]">
                   <div className="inline-flex items-center gap-2 rounded-full border border-nido-lime/40 bg-[#0D1530]/95 px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-lg">
                     <ShieldCheck className="h-3.5 w-3.5 text-nido-lime" aria-hidden="true" />
-                    <span>Full 12-module orchestration revealed in a private demo</span>
+                    <span>See live GRN, client dispatch &amp; 3-way finance in a private demo</span>
                   </div>
                   <button
                     type="button"

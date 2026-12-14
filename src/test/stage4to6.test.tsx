@@ -145,6 +145,12 @@ describe('Stage 4.2 Interactive Workflow Walkthrough', () => {
     // Downstream suspense teaser is present
     expect(screen.getByText('Downstream NIDO Engine')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Book a live walkthrough/i })).toBeInTheDocument();
+
+    // Selecting a different vendor in the Shop view updates the PO & Vendor Portal target
+    const metroBtn = screen.getByRole('button', { name: /Metro Tech/i });
+    fireEvent.click(metroBtn);
+    expect(metroBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/NIDO raises PO to Metro Tech/i)).toBeInTheDocument();
   });
 });
 
