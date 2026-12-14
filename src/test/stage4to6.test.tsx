@@ -91,14 +91,11 @@ describe('Stage 4.1 Spend Intelligence Data & Dashboard', () => {
       screen.getByText(/Nido Alpha Solutions · Dec 2026 · Completed sample purchases only/i)
     ).toBeInTheDocument();
 
-    // Switch to Cost opportunities view and test discount slider
+    // Switch to Cost opportunities view and verify optimization card (scenario slider removed)
     fireEvent.click(screen.getByRole('button', { name: 'Cost opportunities' }));
     expect(screen.getByText(/Same product\. Different vendor quotes\./i)).toBeInTheDocument();
-    expect(screen.getByText('5%')).toBeInTheDocument();
-
-    const slider = screen.getByLabelText(/Assumed negotiated discount/i);
-    fireEvent.change(slider, { target: { value: '10' } });
-    expect(screen.getByText('10%')).toBeInTheDocument();
+    expect(screen.getByText(/Optimize with context\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/What could consolidation change\?/i)).not.toBeInTheDocument();
 
     // Export CSV
     fireEvent.click(screen.getByRole('button', { name: 'Export purchases CSV' }));

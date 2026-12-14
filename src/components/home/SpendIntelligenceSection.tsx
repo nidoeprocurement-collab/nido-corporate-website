@@ -56,7 +56,6 @@ export const SpendIntelligenceSection: React.FC = () => {
   const [clientFilter, setClientFilter] = useState<SpendClientFilter>('all');
   const [periodFilter, setPeriodFilter] = useState<SpendPeriodFilter>('quarter');
   const [breakdownMode, setBreakdownMode] = useState<SpendBreakdownMode>('category');
-  const [discountRate, setDiscountRate] = useState<number>(5);
 
   const { months, clients, rows } = useMemo(
     () => filterSpendRows(clientFilter, periodFilter),
@@ -151,11 +150,6 @@ export const SpendIntelligenceSection: React.FC = () => {
       };
     });
   }, [rows]);
-
-  const scenarioSaving = useMemo(
-    () => (kpis.totalSpend * discountRate) / 100,
-    [kpis.totalSpend, discountRate]
-  );
 
   const handleExportCsv = () => {
     const csvContent = buildSpendCsv(rows);
@@ -586,51 +580,7 @@ export const SpendIntelligenceSection: React.FC = () => {
               </p>
             </article>
 
-            <div className="mt-5 grid grid-cols-1 min-[701px]:grid-cols-2 gap-[15px] min-[1001px]:gap-5">
-              <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
-                <span className="nido-eyebrow text-nido-blue mb-2 block">
-                  TEST A PROCUREMENT SCENARIO
-                </span>
-                <h3 className="mb-2 font-display text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
-                  What could consolidation change?
-                </h3>
-                <p className="text-[13px] leading-[1.8] text-nido-muted">
-                  Apply a hypothetical discount to the selected spend. This scenario is separate from
-                  the vendor quote opportunity above and must not be added to it.
-                </p>
-
-                <label
-                  htmlFor="discount-rate"
-                  className="mt-6 mb-3.5 flex items-center justify-between text-[13px] font-medium text-nido-ink"
-                >
-                  <span>Assumed negotiated discount</span>
-                  <strong className="font-bold text-nido-blue">{discountRate}%</strong>
-                </label>
-
-                <input
-                  id="discount-rate"
-                  type="range"
-                  min={0}
-                  max={15}
-                  step={1}
-                  value={discountRate}
-                  onChange={(e) => setDiscountRate(Number(e.target.value))}
-                  className="w-full cursor-pointer accent-nido-blue"
-                />
-
-                <div className="mt-[22px] flex items-center justify-between gap-3 rounded-[10px] bg-[#edf2ff] p-5">
-                  <span className="text-[12px] text-nido-ink">Illustrative reduction</span>
-                  <strong className="font-display text-[24px] min-[701px]:text-[28px] font-extrabold tracking-[-1px] text-nido-blue">
-                    {formatInr(scenarioSaving)}
-                  </strong>
-                </div>
-
-                <p className="mt-5 text-[11px] leading-[1.9] text-[#73809a]">
-                  Spend × assumed discount. Real results depend on eligible volume, supplier
-                  agreement and total cost.
-                </p>
-              </article>
-
+            <div className="mt-5">
               <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
                 <span className="nido-eyebrow text-nido-blue mb-2 block">
                   TURN INSIGHT INTO A NEXT STEP
@@ -638,20 +588,20 @@ export const SpendIntelligenceSection: React.FC = () => {
                 <h3 className="mb-2 font-display text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
                   Optimize with context.
                 </h3>
-                <ul className="list-disc pl-[18px] text-[13px] leading-[1.9] text-nido-muted">
-                  <li className="my-3.5">
+                <ul className="grid grid-cols-1 min-[701px]:grid-cols-2 gap-x-8 list-disc pl-[18px] text-[13px] leading-[1.9] text-nido-muted">
+                  <li className="my-2">
                     <strong className="text-nido-ink">Standardize specifications.</strong> Compare
                     equivalent configurations, quantities and licence terms.
                   </li>
-                  <li className="my-3.5">
+                  <li className="my-2">
                     <strong className="text-nido-ink">Combine planned demand.</strong> Review
                     upcoming requests across departments before seeking volume quotes.
                   </li>
-                  <li className="my-3.5">
+                  <li className="my-2">
                     <strong className="text-nido-ink">Check reusable inventory.</strong> Confirm
                     available assets before raising a new purchase request.
                   </li>
-                  <li className="my-3.5">
+                  <li className="my-2">
                     <strong className="text-nido-ink">Review renewal usage.</strong> Check assigned
                     licences and renewal dates before renewing subscriptions.
                   </li>
