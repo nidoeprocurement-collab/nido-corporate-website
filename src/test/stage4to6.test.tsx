@@ -79,6 +79,15 @@ describe('Stage 4.1 Spend Intelligence Data & Dashboard', () => {
 
     expect(screen.getByText(/Completed sample purchases · Excludes GST/i)).toBeInTheDocument();
     expect(screen.getByText('Hardware')).toBeInTheDocument();
+    expect(screen.getByText('Top Spend Focus')).toBeInTheDocument();
+    expect(screen.getByText('Lead Supply Partner')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /Where the spend sits pie chart by category/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /Budget control pie chart by department/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Vendor concentration pie chart/i })).toBeInTheDocument();
 
     // Toggle Category -> Department
     fireEvent.click(screen.getByRole('button', { name: 'Department' }));

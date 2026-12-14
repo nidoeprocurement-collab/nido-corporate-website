@@ -18,33 +18,137 @@ import {
 
 type DashboardView = 'overview' | 'savings';
 
-interface MetricBarProps {
+const ROYAL_SLICE_COLORS = ['#5B21B6', '#2B3FE8', '#0EA5E9', '#D4AF37'] as const;
+
+interface DonutSlice {
   label: string;
   value: number;
-  max: number;
-  note?: string;
-  alternateColor?: boolean;
+  pct: number;
+  detail: string;
+  color: string;
 }
 
-const MetricBar: React.FC<MetricBarProps> = ({ label, value, max, note, alternateColor }) => {
-  const pct = max > 0 ? Math.min(100, (value / max) * 100) : 0;
+interface RoyalDonutChartProps {
+  ariaLabel: string;
+  centerLabel: string;
+  centerValue: string;
+  slices: readonly DonutSlice[];
+}
+
+const RoyalDonutChart: React.FC<RoyalDonutChartProps> = ({
+  ariaLabel,
+  centerLabel,
+  centerValue,
+  slices,
+}) => {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const total = slices.reduce((sum, s) => sum + s.value, 0);
+  const radius = 54;
+  const circumference = 2 * Math.PI * radius;
+
+  let cumulativeOffset = 0;
+  const segments = slices.map((slice, index) => {
+    const fraction = total > 0 ? slice.value / total : 0;
+    const dashLength = fraction * circumference;
+    const dashOffset = -cumulativeOffset;
+    cumulativeOffset += dashLength;
+    return {
+      ...slice,
+      index,
+      dashLength,
+      dashOffset,
+    };
+  });
+
+  const activeSlice = hoveredIndex !== null ? segments[hoveredIndex] : null;
+
   return (
-    <div className="my-[15px] first:mt-0 last:mb-0">
-      <div className="mb-2 flex items-center justify-between gap-4 text-[12px]">
-        <span className="text-nido-ink">{label}</span>
-        <strong className="whitespace-nowrap font-bold text-nido-ink">{formatInr(value)}</strong>
+    <div className="flex flex-col min-[701px]:flex-row items-center gap-6">
+      {/* SVG Donut / Pie */}
+      <div className="relative h-[168px] w-[168px] shrink-0">
+        <svg
+          viewBox="0 0 140 140"
+          className="h-full w-full -rotate-90"
+          role="img"
+          aria-label={ariaLabel}
+        >
+          <circle
+            cx={70}
+            cy={70}
+            r={radius}
+            fill="transparent"
+            stroke="#ECEAF8"
+            strokeWidth={22}
+          />
+          {segments.map((seg) => (
+            <circle
+              key={seg.label}
+              cx={70}
+              cy={70}
+              r={radius}
+              fill="transparent"
+              stroke={seg.color}
+              strokeWidth={hoveredIndex === seg.index ? 26 : 22}
+              strokeDasharray={`${seg.dashLength} ${circumference}`}
+              strokeDashoffset={seg.dashOffset}
+              className="cursor-pointer transition-all duration-200"
+              onMouseEnter={() => setHoveredIndex(seg.index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+            />
+          ))}
+        </svg>
+
+        {/* Center Readout */}
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+          <span className="text-[9px] font-bold uppercase tracking-[0.9px] text-nido-muted">
+            {activeSlice ? activeSlice.label : centerLabel}
+          </span>
+          <strong className="mt-0.5 font-display text-[15px] font-extrabold tracking-[-0.5px] text-nido-ink">
+            {activeSlice ? formatCompactInr(activeSlice.value) : centerValue}
+          </strong>
+          {activeSlice && (
+            <span className="text-[10px] font-semibold text-[#5B21B6]">
+              {activeSlice.pct.toFixed(1)}%
+            </span>
+          )}
+        </div>
       </div>
-      <div className="h-2 overflow-hidden rounded-[5px] bg-[#eceaf8]">
-        <div
-          className={`h-full rounded-[5px] ${
-            alternateColor
-              ? 'bg-gradient-to-r from-[#8B5CF6] to-[#6366F1]'
-              : 'bg-gradient-to-r from-[#5B21B6] to-nido-blue'
-          }`}
-          style={{ width: `${pct}%` }}
-        />
+
+      {/* Detailed Legend */}
+      <div className="w-full min-w-0 flex-1 space-y-2.5">
+        {segments.map((seg) => (
+          <div
+            key={seg.label}
+            onMouseEnter={() => setHoveredIndex(seg.index)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            className={`rounded-xl border px-3 py-2.5 transition-colors ${
+              hoveredIndex === seg.index
+                ? 'border-[#C7BDF5] bg-[#FAF8FF]'
+                : 'border-[#ECEAF8] bg-white'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 text-[12px]">
+              <span className="flex min-w-0 items-center gap-2 font-semibold text-nido-ink">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: seg.color }}
+                  aria-hidden="true"
+                />
+                <span className="truncate">{seg.label}</span>
+              </span>
+              <span className="shrink-0 font-bold text-nido-ink">
+                {formatInr(seg.value)}
+                <span className="ml-1.5 text-[10px] font-semibold text-[#5B21B6]">
+                  ({seg.pct.toFixed(1)}%)
+                </span>
+              </span>
+            </div>
+            <p className="mt-1 pl-[18px] text-[10px] leading-[1.5] text-nido-muted">
+              {seg.detail}
+            </p>
+          </div>
+        ))}
       </div>
-      {note && <small className="mt-1.5 block text-[10px] leading-[1.6] text-[#74819a]">{note}</small>}
     </div>
   );
 };
@@ -82,26 +186,42 @@ export const SpendIntelligenceSection: React.FC = () => {
   }, [clients, months]);
 
   const monthlySpend = useMemo(() => {
-    const items = months.map((m) => ({
-      monthIndex: m,
-      label: SPEND_MONTHS[m],
-      value: rows.filter((r) => r.month === m).reduce((s, r) => s + r.amount, 0),
-    }));
+    const items = months.map((m) => {
+      const monthRows = rows.filter((r) => r.month === m);
+      return {
+        monthIndex: m,
+        label: SPEND_MONTHS[m],
+        value: monthRows.reduce((s, r) => s + r.amount, 0),
+        poCount: monthRows.length,
+      };
+    });
     const maxVal = Math.max(1, ...items.map((i) => i.value));
-    return { items, maxVal };
-  }, [months, rows]);
+    const peak = items.reduce((best, cur) => (cur.value > best.value ? cur : best), items[0]);
+    const avg = items.length > 0 ? kpis.totalSpend / items.length : 0;
+    return { items, maxVal, peak, avg };
+  }, [months, rows, kpis.totalSpend]);
 
-  const breakdownRows = useMemo(() => {
-    const groups: Record<string, number> = {};
+  const breakdownSlices = useMemo<DonutSlice[]>(() => {
+    const groups: Record<string, { value: number; count: number }> = {};
     for (const r of rows) {
       const key = SPEND_PRODUCTS[r.product][breakdownMode];
-      groups[key] = (groups[key] ?? 0) + r.amount;
+      if (!groups[key]) groups[key] = { value: 0, count: 0 };
+      groups[key].value += r.amount;
+      groups[key].count += 1;
     }
-    return Object.entries(groups).sort((a, b) => b[1] - a[1]);
-  }, [rows, breakdownMode]);
+    return Object.entries(groups)
+      .sort((a, b) => b[1].value - a[1].value)
+      .map(([name, info], idx) => ({
+        label: name,
+        value: info.value,
+        pct: kpis.totalSpend > 0 ? (info.value / kpis.totalSpend) * 100 : 0,
+        detail: `${info.count} completed POs in selected period`,
+        color: ROYAL_SLICE_COLORS[idx % ROYAL_SLICE_COLORS.length],
+      }));
+  }, [rows, breakdownMode, kpis.totalSpend]);
 
-  const budgetRows = useMemo(() => {
-    return DEPARTMENTS.map((dept) => {
+  const budgetSlices = useMemo<DonutSlice[]>(() => {
+    return DEPARTMENTS.map((dept, idx) => {
       const spend = rows
         .filter((r) => SPEND_PRODUCTS[r.product].department === dept)
         .reduce((s, r) => s + r.amount, 0);
@@ -112,26 +232,40 @@ export const SpendIntelligenceSection: React.FC = () => {
           ? `${formatInr(limit - spend)} remaining`
           : `${formatInr(spend - limit)} over budget`;
       return {
-        dept,
-        spend,
-        limit,
-        note: `${formatInr(limit)} budget · ${usedPct}% used · ${diffText}`,
+        label: dept,
+        value: spend,
+        pct: kpis.totalSpend > 0 ? (spend / kpis.totalSpend) * 100 : 0,
+        detail: `${formatInr(limit)} budget · ${usedPct}% used · ${diffText}`,
+        color: ROYAL_SLICE_COLORS[idx % ROYAL_SLICE_COLORS.length],
       };
     });
-  }, [rows, clients, months.length]);
+  }, [rows, clients, months.length, kpis.totalSpend]);
 
-  const vendorRows = useMemo(() => {
-    return SPEND_VENDORS.map((vendor) => {
+  const vendorSlices = useMemo<DonutSlice[]>(() => {
+    return SPEND_VENDORS.map((vendor, idx) => {
       const purchases = rows.filter((r) => r.vendor === vendor);
       const value = purchases.reduce((s, r) => s + r.amount, 0);
-      const sharePct = kpis.totalSpend > 0 ? ((value / kpis.totalSpend) * 100).toFixed(1) : '0.0';
       return {
-        vendor,
+        label: vendor,
         value,
-        note: `${sharePct}% of spend · ${purchases.length} completed POs`,
+        pct: kpis.totalSpend > 0 ? (value / kpis.totalSpend) * 100 : 0,
+        detail: `${purchases.length} completed POs · Fulfilment tracked`,
+        color: ROYAL_SLICE_COLORS[idx % ROYAL_SLICE_COLORS.length],
       };
-    });
+    }).sort((a, b) => b.value - a.value);
   }, [rows, kpis.totalSpend]);
+
+  const executiveHighlights = useMemo(() => {
+    const topCategory = breakdownSlices[0];
+    const leadVendor = vendorSlices[0];
+    const avgPoValue = kpis.orderCount > 0 ? kpis.totalSpend / kpis.orderCount : 0;
+    return {
+      topCategory: topCategory ? `${topCategory.label} (${topCategory.pct.toFixed(0)}%)` : '—',
+      leadVendor: leadVendor ? `${leadVendor.label} (${leadVendor.pct.toFixed(0)}%)` : '—',
+      avgPoValue: formatInr(avgPoValue),
+      budgetUsed: `${kpis.usedPercent.toFixed(1)}%`,
+    };
+  }, [breakdownSlices, vendorSlices, kpis]);
 
   const opportunityRows = useMemo(() => {
     return SPEND_PRODUCTS.map((prod) => {
@@ -167,7 +301,7 @@ export const SpendIntelligenceSection: React.FC = () => {
   return (
     <section
       id="intelligence"
-      className="bg-gradient-to-b from-[#F4F1FC] to-[#ECE9FA] py-[60px] min-[701px]:py-[75px] min-[1001px]:py-[100px]"
+      className="bg-gradient-to-b from-[#F4F1FC] to-[#ECE9FA] py-[60px] min-[701px]:py-[80px] min-[1001px]:py-[104px]"
     >
       <div className="nido-container">
         <div className="mb-7 min-[701px]:mb-11 flex flex-col min-[701px]:flex-row min-[701px]:items-end justify-between gap-5 min-[701px]:gap-11">
@@ -176,17 +310,19 @@ export const SpendIntelligenceSection: React.FC = () => {
             <h2 className="font-display text-[38px] min-[701px]:text-[40px] min-[1001px]:text-[48px] font-bold leading-[1.15] tracking-[-1.5px] min-[1001px]:tracking-[-2px] text-nido-ink">
               Know where it goes.
               <br />
-              <span className="nido-serif-accent">Make every rupee count.</span>
+              <span className="nido-serif-accent bg-gradient-to-r from-[#6D28D9] via-[#2B3FE8] to-[#0284C7] bg-clip-text text-transparent">
+                Make every rupee count.
+              </span>
             </h2>
           </div>
-          <p className="max-w-full min-[701px]:max-w-[340px] text-[15px] min-[701px]:text-[16px] leading-[1.8] text-nido-muted">
+          <p className="max-w-full min-[701px]:max-w-[380px] text-[15px] min-[701px]:text-[16px] leading-[1.8] text-nido-muted">
             Bring client purchases into a consistent view. Understand spending, compare like-for-like
             vendor quotes and plan the next purchase with context.
           </p>
         </div>
 
         {/* Disclaimer banner */}
-        <div className="mb-6 flex flex-col min-[1001px]:flex-row min-[1001px]:items-center justify-between gap-1.5 min-[1001px]:gap-5 rounded-[12px] border border-[#DDD7FA] bg-white/80 backdrop-blur-sm px-5 py-4 text-[12px] min-[701px]:text-[13px] leading-[1.7] text-nido-ink shadow-sm">
+        <div className="mb-6 flex flex-col min-[1001px]:flex-row min-[1001px]:items-center justify-between gap-1.5 min-[1001px]:gap-5 rounded-[12px] border border-[#DDD7FA] bg-white/85 backdrop-blur-sm px-5 py-4 text-[12px] min-[701px]:text-[13px] leading-[1.7] text-nido-ink shadow-sm">
           <strong className="text-[#4C1D95]">Interactive dashboard · Illustrative data</strong>
           <span className="text-nido-muted">
             Sample purchases, budgets and quotes. No live client data or guaranteed savings.
@@ -196,7 +332,7 @@ export const SpendIntelligenceSection: React.FC = () => {
         {/* Toolbar */}
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div
-            className="flex w-full min-[701px]:w-fit gap-[5px] rounded-[10px] border border-[#DCD6F7] bg-white/80 p-[5px]"
+            className="flex w-full min-[701px]:w-fit gap-[5px] rounded-[10px] border border-[#DCD6F7] bg-white/85 p-[5px] shadow-sm"
             role="group"
             aria-label="Dashboard view"
           >
@@ -233,7 +369,7 @@ export const SpendIntelligenceSection: React.FC = () => {
                 id="spend-client"
                 value={clientFilter}
                 onChange={(e) => setClientFilter(e.target.value as SpendClientFilter)}
-                className="w-full rounded-[7px] border border-[#d3dced] bg-white px-3 py-[11px] text-[12px] min-[701px]:text-[14px] font-normal text-nido-ink outline-none focus:border-nido-blue"
+                className="w-full rounded-[7px] border border-[#d3dced] bg-white px-3 py-[11px] text-[12px] min-[701px]:text-[14px] font-normal text-nido-ink outline-none focus:border-[#6D28D9]"
               >
                 <option value="all">All sample clients</option>
                 <option value="Alpha">Nido Alpha Solutions</option>
@@ -247,7 +383,7 @@ export const SpendIntelligenceSection: React.FC = () => {
                 id="spend-period"
                 value={periodFilter}
                 onChange={(e) => setPeriodFilter(e.target.value as SpendPeriodFilter)}
-                className="w-full rounded-[7px] border border-[#d3dced] bg-white px-3 py-[11px] text-[12px] min-[701px]:text-[14px] font-normal text-nido-ink outline-none focus:border-nido-blue"
+                className="w-full rounded-[7px] border border-[#d3dced] bg-white px-3 py-[11px] text-[12px] min-[701px]:text-[14px] font-normal text-nido-ink outline-none focus:border-[#6D28D9]"
               >
                 <option value="quarter">Oct–Dec 2026</option>
                 <option value="month">December 2026</option>
@@ -259,7 +395,7 @@ export const SpendIntelligenceSection: React.FC = () => {
               type="button"
               id="export-spend"
               onClick={handleExportCsv}
-              className="w-full min-[701px]:w-auto rounded-[7px] border border-[#d3dced] bg-white px-3.5 py-3 text-[12px] font-semibold text-nido-blue transition-colors hover:border-nido-blue hover:bg-nido-tint-blue"
+              className="w-full min-[701px]:w-auto rounded-[7px] border border-[#d3dced] bg-white px-3.5 py-3 text-[12px] font-semibold text-[#5B21B6] transition-colors hover:border-[#6D28D9] hover:bg-nido-tint-indigo"
             >
               Export purchases CSV
             </button>
@@ -271,8 +407,8 @@ export const SpendIntelligenceSection: React.FC = () => {
         </p>
 
         {/* KPI Cards */}
-        <div className="mb-[22px] grid grid-cols-2 min-[1001px]:grid-cols-4 gap-2.5 min-[701px]:gap-3.5">
-          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#5B21B6]/50 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
+        <div className="mb-4 grid grid-cols-2 min-[1001px]:grid-cols-4 gap-2.5 min-[701px]:gap-3.5">
+          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#5B21B6]/60 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#61708b]">
               Recorded purchase spend
             </span>
@@ -284,7 +420,7 @@ export const SpendIntelligenceSection: React.FC = () => {
             </small>
           </article>
 
-          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#2B3FE8]/50 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
+          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#2B3FE8]/60 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#61708b]">
               {kpis.isOverBudget ? 'Over budget' : 'Budget remaining'}
             </span>
@@ -300,7 +436,7 @@ export const SpendIntelligenceSection: React.FC = () => {
             </small>
           </article>
 
-          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#0EA5E9]/50 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
+          <article className="rounded-xl border border-[#DFDBF5] border-t-2 border-t-[#0EA5E9]/60 bg-white px-[13px] py-[18px] min-[701px]:px-5 min-[701px]:py-[23px] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card">
             <span className="block min-h-[36px] min-[701px]:min-h-[32px] text-[11px] min-[701px]:text-[12px] text-[#61708b]">
               Purchase orders
             </span>
@@ -326,11 +462,48 @@ export const SpendIntelligenceSection: React.FC = () => {
           </article>
         </div>
 
+        {/* Executive Insights Strip */}
+        <div className="mb-[22px] grid grid-cols-2 min-[1001px]:grid-cols-4 gap-2.5 min-[701px]:gap-3.5 rounded-xl border border-[#DDD7FA] bg-white/80 px-4 py-3 text-[11px] backdrop-blur-sm">
+          <div>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.8px] text-nido-muted">
+              Top Spend Focus
+            </span>
+            <strong className="mt-0.5 block font-semibold text-nido-ink">
+              {executiveHighlights.topCategory}
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.8px] text-nido-muted">
+              Lead Supply Partner
+            </span>
+            <strong className="mt-0.5 block font-semibold text-nido-ink">
+              {executiveHighlights.leadVendor}
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.8px] text-nido-muted">
+              Average PO Value
+            </span>
+            <strong className="mt-0.5 block font-semibold text-[#5B21B6]">
+              {executiveHighlights.avgPoValue}
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.8px] text-nido-muted">
+              Budget Utilization
+            </span>
+            <strong className="mt-0.5 block font-semibold text-nido-ink">
+              {executiveHighlights.budgetUsed} of allocation
+            </strong>
+          </div>
+        </div>
+
         {/* Purchase Dashboard View */}
         {dashboardView === 'overview' && (
           <div id="purchase-dashboard" className="space-y-5">
-            <div className="grid grid-cols-1 min-[701px]:grid-cols-[1.15fr_1fr] gap-[15px] min-[1001px]:gap-5">
-              <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
+            <div className="grid grid-cols-1 min-[1001px]:grid-cols-[1.05fr_1fr] gap-[15px] min-[1001px]:gap-5">
+              {/* Spend Over Time Bar Chart */}
+              <article className="min-w-0 rounded-card border border-[#DFDBF5] bg-white p-[15px] py-5 min-[701px]:p-6 shadow-sm">
                 <div className="mb-5 flex items-start justify-between gap-3 min-[701px]:gap-5">
                   <div>
                     <h3 className="mb-1.5 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
@@ -340,7 +513,7 @@ export const SpendIntelligenceSection: React.FC = () => {
                       Completed purchases in the selected period
                     </p>
                   </div>
-                  <span className="whitespace-nowrap text-[9px] min-[701px]:text-[10px] text-[#71809a]">
+                  <span className="whitespace-nowrap rounded-full bg-[#F5F3FC] px-2.5 py-1 text-[9px] min-[701px]:text-[10px] font-semibold text-[#5B21B6]">
                     INR · Excl. GST
                   </span>
                 </div>
@@ -353,7 +526,7 @@ export const SpendIntelligenceSection: React.FC = () => {
                   className="flex h-[210px] min-[701px]:h-[230px] items-stretch gap-2.5 min-[701px]:gap-4 px-2 pt-5"
                   style={{
                     background:
-                      'repeating-linear-gradient(to top, transparent 0, transparent 49px, #edf1f8 50px)',
+                      'repeating-linear-gradient(to top, transparent 0, transparent 49px, #edeaf9 50px)',
                   }}
                 >
                   {monthlySpend.items.map((item, idx) => {
@@ -362,21 +535,21 @@ export const SpendIntelligenceSection: React.FC = () => {
                     return (
                       <div
                         key={item.label}
-                        className="flex min-w-0 flex-1 flex-col items-center justify-end"
+                        className="group flex min-w-0 flex-1 flex-col items-center justify-end"
                       >
-                        <b className="mb-2 whitespace-nowrap text-[9px] min-[701px]:text-[10px] font-medium text-[#62718d]">
+                        <b className="mb-2 whitespace-nowrap text-[9px] min-[701px]:text-[10px] font-semibold text-[#5B21B6]">
                           {formatCompactInr(item.value)}
                         </b>
                         <div
-                          title={`${item.label}: ${formatInr(item.value)}`}
-                          className={`w-[min(100%,55px)] rounded-t-[6px] ${
+                          title={`${item.label}: ${formatInr(item.value)} (${item.poCount} POs)`}
+                          className={`w-[min(100%,55px)] rounded-t-[6px] transition-opacity group-hover:opacity-90 ${
                             isLast
                               ? 'bg-gradient-to-t from-[#C4993B] to-nido-lime'
                               : 'bg-gradient-to-t from-nido-blue to-[#7C3AED]'
                           }`}
                           style={{ height: `${barHeightPx}px` }}
                         />
-                        <small className="h-7 pt-2 text-[10px] min-[701px]:text-[11px] text-[#60708e]">
+                        <small className="h-7 pt-2 text-[10px] min-[701px]:text-[11px] font-medium text-[#60708e]">
                           {item.label}
                         </small>
                       </div>
@@ -384,124 +557,127 @@ export const SpendIntelligenceSection: React.FC = () => {
                   })}
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 text-[11px] text-[#72809a]">
-                  <i className="h-[7px] w-[7px] rounded-[2px] bg-nido-blue" aria-hidden="true" />
-                  <span>Recorded spend</span>
-                  <span className="ml-auto font-medium text-nido-ink">
-                    Total {formatInr(kpis.totalSpend)}
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#F0EDF9] pt-3 text-[11px] text-[#72809a]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <i className="h-[7px] w-[7px] rounded-[2px] bg-[#5B21B6]" aria-hidden="true" />
+                    Recorded spend
+                  </span>
+                  <span>
+                    Peak: <strong className="text-nido-ink">{monthlySpend.peak?.label}</strong> (
+                    {formatCompactInr(monthlySpend.peak?.value ?? 0)})
+                  </span>
+                  <span className="ml-auto font-semibold text-nido-ink">
+                    Avg {formatCompactInr(monthlySpend.avg)}/mo · Total {formatInr(kpis.totalSpend)}
                   </span>
                 </div>
               </article>
 
-              <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
-                <div className="mb-5">
-                  <h3 className="mb-1.5 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
-                    Where the spend sits
-                  </h3>
-                  <p className="text-[11px] min-[701px]:text-[12px] leading-[1.8] text-nido-muted">
-                    Compare categories or owning departments
-                  </p>
+              {/* Where the Spend Sits — Pie / Donut Chart */}
+              <article className="min-w-0 rounded-card border border-[#DFDBF5] bg-white p-[15px] py-5 min-[701px]:p-6 shadow-sm">
+                <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 className="mb-1 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
+                      Where the spend sits
+                    </h3>
+                    <p className="text-[11px] min-[701px]:text-[12px] leading-[1.6] text-nido-muted">
+                      Compare categories or owning departments
+                    </p>
+                  </div>
+
+                  <div
+                    className="flex w-fit gap-[4px] rounded-[9px] bg-[#F2EEFF] p-[4px]"
+                    role="group"
+                    aria-label="Spend breakdown"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={breakdownMode === 'category'}
+                      onClick={() => setBreakdownMode('category')}
+                      className={`rounded-[6px] px-3 py-1.5 text-[11px] font-semibold transition-all ${
+                        breakdownMode === 'category'
+                          ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
+                          : 'bg-transparent text-nido-muted hover:text-nido-ink'
+                      }`}
+                    >
+                      Category
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={breakdownMode === 'department'}
+                      onClick={() => setBreakdownMode('department')}
+                      className={`rounded-[6px] px-3 py-1.5 text-[11px] font-semibold transition-all ${
+                        breakdownMode === 'department'
+                          ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
+                          : 'bg-transparent text-nido-muted hover:text-nido-ink'
+                      }`}
+                    >
+                      Department
+                    </button>
+                  </div>
                 </div>
 
-                <div
-                  className="mb-[18px] flex w-fit gap-[5px] rounded-[9px] bg-[#F2EEFF] p-[5px]"
-                  role="group"
-                  aria-label="Spend breakdown"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={breakdownMode === 'category'}
-                    onClick={() => setBreakdownMode('category')}
-                    className={`rounded-[6px] px-[13px] py-2 text-[12px] font-semibold transition-all ${
-                      breakdownMode === 'category'
-                        ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
-                        : 'bg-transparent text-nido-muted hover:text-nido-ink'
-                    }`}
-                  >
-                    Category
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={breakdownMode === 'department'}
-                    onClick={() => setBreakdownMode('department')}
-                    className={`rounded-[6px] px-[13px] py-2 text-[12px] font-semibold transition-all ${
-                      breakdownMode === 'department'
-                        ? 'bg-gradient-to-r from-[#5B21B6] to-nido-blue text-white shadow-sm'
-                        : 'bg-transparent text-nido-muted hover:text-nido-ink'
-                    }`}
-                  >
-                    Department
-                  </button>
-                </div>
-
-                <div>
-                  {breakdownRows.map(([name, value], idx) => {
-                    const pct =
-                      kpis.totalSpend > 0 ? ((value / kpis.totalSpend) * 100).toFixed(1) : '0.0';
-                    return (
-                      <MetricBar
-                        key={name}
-                        label={name}
-                        value={value}
-                        max={kpis.totalSpend}
-                        note={`${pct}% of selected spend`}
-                        alternateColor={idx % 2 === 1}
-                      />
-                    );
-                  })}
-                </div>
+                <RoyalDonutChart
+                  ariaLabel={`Where the spend sits pie chart by ${breakdownMode}`}
+                  centerLabel={breakdownMode === 'category' ? 'Total Spend' : 'By Dept'}
+                  centerValue={formatCompactInr(kpis.totalSpend)}
+                  slices={breakdownSlices}
+                />
               </article>
             </div>
 
-            <div className="grid grid-cols-1 min-[701px]:grid-cols-[1.15fr_1fr] gap-[15px] min-[1001px]:gap-5">
-              <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
-                <div className="mb-5">
-                  <h3 className="mb-1.5 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
-                    Budget control
-                  </h3>
-                  <p className="text-[11px] min-[701px]:text-[12px] leading-[1.8] text-nido-muted">
-                    Spend against illustrative department budgets
-                  </p>
+            <div className="grid grid-cols-1 min-[1001px]:grid-cols-2 gap-[15px] min-[1001px]:gap-5">
+              {/* Budget Control — Pie / Donut Chart */}
+              <article className="min-w-0 rounded-card border border-[#DFDBF5] bg-white p-[15px] py-5 min-[701px]:p-6 shadow-sm">
+                <div className="mb-5 flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="mb-1.5 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
+                      Budget control
+                    </h3>
+                    <p className="text-[11px] min-[701px]:text-[12px] leading-[1.8] text-nido-muted">
+                      Spend distribution against illustrative department budgets
+                    </p>
+                  </div>
+                  <span className="whitespace-nowrap rounded-full bg-[#F5F3FC] px-2.5 py-1 text-[10px] font-semibold text-[#5B21B6]">
+                    {kpis.usedPercent.toFixed(1)}% Used
+                  </span>
                 </div>
-                <div>
-                  {budgetRows.map((row, idx) => (
-                    <MetricBar
-                      key={row.dept}
-                      label={row.dept}
-                      value={row.spend}
-                      max={row.limit}
-                      note={row.note}
-                      alternateColor={idx % 2 === 1}
-                    />
-                  ))}
-                </div>
+
+                <RoyalDonutChart
+                  ariaLabel="Budget control pie chart by department"
+                  centerLabel="Budget Used"
+                  centerValue={`${kpis.usedPercent.toFixed(1)}%`}
+                  slices={budgetSlices}
+                />
+
                 <p className="mt-5 text-[11px] leading-[1.9] text-[#73809a]">
                   Budget values are sample allocations for the selected months. Pending requests and
                   commitments are not included.
                 </p>
               </article>
 
-              <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
-                <div className="mb-5">
-                  <h3 className="mb-1.5 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
-                    Vendor concentration
-                  </h3>
-                  <p className="text-[11px] min-[701px]:text-[12px] leading-[1.8] text-nido-muted">
-                    See how purchases are distributed
-                  </p>
+              {/* Vendor Concentration — Pie / Donut Chart */}
+              <article className="min-w-0 rounded-card border border-[#DFDBF5] bg-white p-[15px] py-5 min-[701px]:p-6 shadow-sm">
+                <div className="mb-5 flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="mb-1.5 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
+                      Vendor concentration
+                    </h3>
+                    <p className="text-[11px] min-[701px]:text-[12px] leading-[1.8] text-nido-muted">
+                      See how purchases are distributed across supply partners
+                    </p>
+                  </div>
+                  <span className="whitespace-nowrap rounded-full bg-[#F5F3FC] px-2.5 py-1 text-[10px] font-semibold text-[#5B21B6]">
+                    {kpis.vendorCount} Vendors
+                  </span>
                 </div>
-                <div>
-                  {vendorRows.map((row, idx) => (
-                    <MetricBar
-                      key={row.vendor}
-                      label={row.vendor}
-                      value={row.value}
-                      max={kpis.totalSpend}
-                      note={row.note}
-                      alternateColor={idx % 2 === 1}
-                    />
-                  ))}
-                </div>
+
+                <RoyalDonutChart
+                  ariaLabel="Vendor concentration pie chart"
+                  centerLabel="Active POs"
+                  centerValue={`${kpis.orderCount} POs`}
+                  slices={vendorSlices}
+                />
+
                 <p className="mt-5 text-[11px] leading-[1.9] text-[#73809a]">
                   Use concentration as a review signal alongside fulfilment, quality and continuity
                   requirements.
@@ -514,7 +690,7 @@ export const SpendIntelligenceSection: React.FC = () => {
         {/* Cost Opportunities View */}
         {dashboardView === 'savings' && (
           <div id="savings-dashboard">
-            <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
+            <article className="min-w-0 rounded-card border border-[#DFDBF5] bg-white p-[15px] py-5 min-[701px]:p-6 shadow-sm">
               <div className="mb-5 flex items-start justify-between gap-3 min-[701px]:gap-5">
                 <div>
                   <h3 className="mb-1.5 font-display text-[16px] min-[701px]:text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
@@ -533,7 +709,7 @@ export const SpendIntelligenceSection: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse whitespace-nowrap text-left text-[11px] min-[701px]:text-[12px]">
                   <thead>
-                    <tr className="border-b border-nido-line bg-[#f6f8fc] text-[11px] font-semibold text-[#6d7c98]">
+                    <tr className="border-b border-nido-line bg-[#FAF9FF] text-[11px] font-semibold text-[#6d7c98]">
                       <th scope="col" className="px-3 py-3.5">
                         Comparable item
                       </th>
@@ -553,7 +729,10 @@ export const SpendIntelligenceSection: React.FC = () => {
                   </thead>
                   <tbody>
                     {opportunityRows.map(({ prod, qty, avgPaid, bestQuote, modelledDiff }) => (
-                      <tr key={prod.name} className="border-b border-nido-line last:border-b-0">
+                      <tr
+                        key={prod.name}
+                        className="border-b border-nido-line transition-colors hover:bg-[#FAF9FF] last:border-b-0"
+                      >
                         <td className="px-3 py-4 font-medium text-nido-ink">
                           {prod.name}
                           <small className="mt-1 block text-[10px] font-normal text-[#8290a7]">
@@ -563,7 +742,7 @@ export const SpendIntelligenceSection: React.FC = () => {
                         <td className="px-3 py-4 text-nido-ink">{qty}</td>
                         <td className="px-3 py-4 text-nido-ink">{formatInr(avgPaid)}</td>
                         <td className="px-3 py-4 text-nido-ink">{formatInr(bestQuote)}</td>
-                        <td className="px-3 py-4 font-semibold text-nido-blue">
+                        <td className="px-3 py-4 font-semibold text-[#5B21B6]">
                           {formatInr(modelledDiff)}
                         </td>
                       </tr>
@@ -581,8 +760,8 @@ export const SpendIntelligenceSection: React.FC = () => {
             </article>
 
             <div className="mt-5">
-              <article className="min-w-0 rounded-card border border-nido-line bg-white p-[15px] py-5 min-[701px]:p-5 min-[1001px]:p-[25px]">
-                <span className="nido-eyebrow text-nido-blue mb-2 block">
+              <article className="min-w-0 rounded-card border border-[#DFDBF5] bg-white p-[15px] py-5 min-[701px]:p-6 shadow-sm">
+                <span className="nido-eyebrow text-[#6D28D9] mb-2 block">
                   TURN INSIGHT INTO A NEXT STEP
                 </span>
                 <h3 className="mb-2 font-display text-[18px] font-bold tracking-[-0.4px] text-nido-ink">
